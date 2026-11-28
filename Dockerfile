@@ -40,7 +40,7 @@ RUN npm run build
 # `CGO_ENABLED=0` makes that exact — the SQLite driver is modernc's, pure Go
 # (.goreleaser.yaml:17) — and it is the difference between a Go build that takes
 # a minute and an emulated arm64 one that takes fifteen (#10).
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./
