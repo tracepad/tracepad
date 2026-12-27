@@ -11,9 +11,18 @@ their own headings.
 
 ## [Unreleased]
 
+### Security
+
+- The server now uses `klauspost/compress` 1.20.5. Its zstd decoder
+  handles malformed two-block frames without panicking when reading
+  stored payloads ([GHSA-fpmh-frq8-7rj8](https://github.com/advisories/GHSA-fpmh-frq8-7rj8)).
+- The UI and Node SDK development environments now use Vite 8.4.4,
+  fixing remote code execution on network-exposed development servers
+  ([GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)).
+
 ### Changed
 
-- Node package: `@opentelemetry/exporter-trace-otlp-proto` moves to `^0.223.0`
+- Node package: `@opentelemetry/exporter-trace-otlp-proto` moves to `^0.223.3`
   (from `^0.222.0`).
 
 ## [0.1.4] - 2026-10-23

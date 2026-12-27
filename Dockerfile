@@ -24,7 +24,7 @@ ARG REVISION=
 # platform doing the building: under `--platform linux/amd64,linux/arm64` it
 # then runs once instead of once per architecture, and never under emulation
 # (#10).
-FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS ui
+FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS ui
 
 WORKDIR /src/ui
 # The manifest and the lock file first, on their own layer: editing a component
@@ -40,7 +40,7 @@ RUN npm run build
 # `CGO_ENABLED=0` makes that exact — the SQLite driver is modernc's, pure Go
 # (.goreleaser.yaml:17) — and it is the difference between a Go build that takes
 # a minute and an emulated arm64 one that takes fifteen (#10).
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -82,7 +82,7 @@ RUN mkdir -p /out/data
 # data and CA roots (#2). Debian 13, not 12: 12's roots still include the two
 # the compromised emSign intermediates chain to, 13's do not. Go 1.27.3's
 # verifier is what rejects those chains; this is the layer under it (#37).
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:d62067879de890a1def9da0e7766b7d20810a5e5555cef8506b752437d7a3e88
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:18f4cc26c9ffa7f20a359298be7deadac5c607c8e03a02b8119f1a5fc2f82c99
 
 ARG VERSION
 ARG REVISION
