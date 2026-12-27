@@ -7,7 +7,7 @@ import { ABSENT, accountName } from './format';
 // response splits between the trace header and the observation panels, and
 // what the dialog sends.
 //
-// Pure and tested as a table, for the same reason `$lib/prompts.ts` is: these
+// Pure and tested as a table, for the same reason `#lib/prompts.ts` is: these
 // are the rules a reader of a trace acts on, and a rule that only exists
 // inside a component can only be tested by drawing one.
 

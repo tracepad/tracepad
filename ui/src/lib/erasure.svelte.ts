@@ -1,5 +1,5 @@
-import { api, ApiError, type DryRun, type Erasure } from '$lib/api/client.svelte';
-import { count } from '$lib/format';
+import { api, ApiError, type DryRun, type Erasure } from '#lib/api/client.svelte.js';
+import { count } from '#lib/format.js';
 
 // A user-data erasure (spec 044) is a task on the server (spec 047 #6): the
 // dialog asks for it to be answered within twenty seconds, which covers a user

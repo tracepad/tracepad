@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { project } from '$lib/project.svelte';
+	import { project } from '#lib/project.svelte.js';
 
 	// A screen whose whole purpose is to write (spec 028 #15): the prompt
 	// editor, the dataset item editor. The listing behind it is a viewer's to

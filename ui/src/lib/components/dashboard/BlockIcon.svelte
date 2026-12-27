@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BLOCK_ICONS, type IconBlockId } from '$lib/dashboard-icons';
+	import { BLOCK_ICONS, type IconBlockId } from '#lib/dashboard-icons.js';
 
 	// The small muted glyph before a block's label (spec 034 #16). Decorative:
 	// the label beside it is the text. `alert` is Errors with something to

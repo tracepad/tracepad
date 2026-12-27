@@ -3,17 +3,17 @@
 	import RefreshCw from '@lucide/svelte/icons/refresh-cw';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api, type Run } from '$lib/api/client.svelte';
-	import { RUN_STATUSES, readRunFilters, runSearch, type RunFilters } from '$lib/api/runs';
-	import Button from '$lib/components/Button.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import RunTable from '$lib/components/evals/RunTable.svelte';
-	import ListingCount from '$lib/components/ListingCount.svelte';
-	import ListingShell from '$lib/components/ListingShell.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { asPage, Listing, UrlSpot } from '$lib/listing.svelte';
-	import { freshSearch } from '$lib/page';
-	import { href } from '$lib/project.svelte';
+	import { api, type Run } from '#lib/api/client.svelte.js';
+	import { RUN_STATUSES, readRunFilters, runSearch, type RunFilters } from '#lib/api/runs.js';
+	import Button from '#lib/components/Button.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import RunTable from '#lib/components/evals/RunTable.svelte';
+	import ListingCount from '#lib/components/ListingCount.svelte';
+	import ListingShell from '#lib/components/ListingShell.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { asPage, Listing, UrlSpot } from '#lib/listing.svelte.js';
+	import { freshSearch } from '#lib/page.js';
+	import { href } from '#lib/project.svelte.js';
 
 	// Every dataset's runs over `GET /api/v1/runs` (spec 016 #2): "what ran
 	// lately, whatever the set". The two filters the endpoint takes are the
@@ -34,7 +34,7 @@
 
 	/** A filter change is a new listing, so it starts at the newest page. */
 	function navigate(next: RunFilters) {
-		goto(href('/runs', freshSearch(runSearch(next), page.url.searchParams)), { keepFocus: true });
+		goto(href('/runs', freshSearch(runSearch(next), page.url.searchParams)), { reset: false });
 	}
 
 	// The dataset select is fed by the datasets listing, once: a select of

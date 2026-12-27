@@ -28,7 +28,7 @@ const { deleteTrace } = vi.hoisted(() => ({
 	)
 }));
 
-vi.mock('$lib/api/client.svelte', () => ({ ApiError: class extends Error {}, api: { deleteTrace } }));
+vi.mock('#lib/api/client.svelte.js', () => ({ ApiError: class extends Error {}, api: { deleteTrace } }));
 
 function dialog() {
 	const ondeleted = vi.fn();

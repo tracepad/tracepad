@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { bareTarget } from '$lib/project.svelte';
+import { bareTarget } from '#lib/project.svelte.js';
 import type { PageLoad } from './$types';
 
 // The root is not a screen: the pre-authed URL the server prints lands here,

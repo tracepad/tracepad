@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
-import type { RunWithSummary } from '$lib/api/client.svelte';
+import type { RunWithSummary } from '#lib/api/client.svelte.js';
 import { boxWidth } from '../../../tests/box';
 import Summary from './Summary.svelte';
 
@@ -8,7 +8,7 @@ import Summary from './Summary.svelte';
 // keeps its name and what it came to, and its type, how many and the mean
 // fold under the name; in a box as wide as the table it is the table.
 
-vi.mock('$lib/project.svelte', () => ({ href: (path: string) => path }));
+vi.mock('#lib/project.svelte.js', () => ({ href: (path: string) => path }));
 
 
 const SUMMARY = {

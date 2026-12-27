@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
-import { bareTarget } from '$lib/project.svelte';
-import { within } from '$lib/paths';
+import { bareTarget } from '#lib/project.svelte.js';
+import { within } from '#lib/paths.js';
 import type { PageLoad } from './$types';
 
 // A bare path — `/traces?status=error`, from a bookmark, a chat, or a `next=`

@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { timestamp } from '$lib/format';
+import { timestamp } from '#lib/format.js';
 import { boxWidth } from '../../../tests/box';
 import KeysCard from './KeysCard.svelte';
 
@@ -46,7 +46,7 @@ const createKey = vi.fn(async (_id: string, scopes: string[]) => ({
 	scopes
 }));
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: {
 		listKeys: (...args: unknown[]) => listKeys(...(args as [])),

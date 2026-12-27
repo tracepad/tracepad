@@ -1,7 +1,7 @@
 <script lang="ts">
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { Dialog } from 'bits-ui';
-	import { timestamp } from '$lib/format';
+	import { timestamp } from '#lib/format.js';
 	import Button from '../Button.svelte';
 	import CopyButton from '../CopyButton.svelte';
 

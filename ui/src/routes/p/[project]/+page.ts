@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { auth } from '$lib/auth.svelte';
-import { under } from '$lib/project.svelte';
+import { auth } from '#lib/auth.svelte.js';
+import { under } from '#lib/project.svelte.js';
 import type { PageLoad } from './$types';
 
 // `/p/{id}` with no section is the project's dashboard (spec 029 #4, spec 034

@@ -1,19 +1,19 @@
 <script lang="ts">
 	import ScrollText from '@lucide/svelte/icons/scroll-text';
 	import { goto } from '$app/navigation';
-	import { api, type PromptRow } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import Folded from '$lib/components/Folded.svelte';
-	import ListingCount from '$lib/components/ListingCount.svelte';
-	import ListingShell from '$lib/components/ListingShell.svelte';
-	import LabelChip from '$lib/components/prompts/LabelChip.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { Fold } from '$lib/fold.svelte';
-	import { timestamp } from '$lib/format';
-	import { asPage, Listing, UrlSpot } from '$lib/listing.svelte';
-	import { orderLabelEntries } from '$lib/prompts';
-	import { href, project } from '$lib/project.svelte';
+	import { api, type PromptRow } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import Folded from '#lib/components/Folded.svelte';
+	import ListingCount from '#lib/components/ListingCount.svelte';
+	import ListingShell from '#lib/components/ListingShell.svelte';
+	import LabelChip from '#lib/components/prompts/LabelChip.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { timestamp } from '#lib/format.js';
+	import { asPage, Listing, UrlSpot } from '#lib/listing.svelte.js';
+	import { orderLabelEntries } from '#lib/prompts.js';
+	import { href, project } from '#lib/project.svelte.js';
 
 	// The project's prompts over `GET /api/v1/prompts` (spec 021, Application
 	// contract): the shared listing with no count, because the endpoint offers

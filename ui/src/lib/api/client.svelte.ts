@@ -1,6 +1,6 @@
 import { untrack } from 'svelte';
-import { auth } from '$lib/auth.svelte';
-import { project } from '$lib/project.svelte';
+import { auth } from '#lib/auth.svelte.js';
+import { project } from '#lib/project.svelte.js';
 import type { components, paths } from './schema';
 import type { QueueItemFilters } from './queues';
 import type { RunFilters } from './runs';

@@ -7,7 +7,7 @@ vi.mock('$app/navigation', () => ({ goto, replaceState }));
 async function fresh() {
 	vi.resetModules();
 	const { api, ApiError, search } = await import('./client.svelte');
-	const { auth } = await import('$lib/auth.svelte');
+	const { auth } = await import('#lib/auth.svelte.js');
 	return { api, ApiError, search, auth };
 }
 
@@ -122,7 +122,7 @@ describe('requests', () => {
 
 		expect(auth.signedIn).toBe(false);
 		expect(goto).toHaveBeenCalledWith('/login?next=%2Ftraces%3Fstatus%3Derror', {
-			replaceState: true
+			replace: true
 		});
 	});
 

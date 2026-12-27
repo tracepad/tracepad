@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { DatasetItem } from '$lib/api/client.svelte';
-	import { preview, short } from '$lib/evals';
-	import { Fold } from '$lib/fold.svelte';
-	import { modified, selecting } from '$lib/peek';
+	import type { DatasetItem } from '#lib/api/client.svelte.js';
+	import { preview, short } from '#lib/evals.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { modified, selecting } from '#lib/peek.js';
 	import Folded from '../Folded.svelte';
 
 	// A dataset's items at a version, in first-appearance order (spec 014

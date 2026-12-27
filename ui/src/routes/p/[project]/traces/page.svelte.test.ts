@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { auth } from '$lib/auth.svelte';
+import { auth } from '#lib/auth.svelte.js';
 import Page from './+page.svelte';
 
 // The Traces empty state (spec 034 #6): with nothing filtered and nothing
@@ -21,7 +21,7 @@ vi.mock('$app/state', () => ({
 		}
 	}
 }));
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: {
 		listTraces: (...args: unknown[]) => listTraces(...args),

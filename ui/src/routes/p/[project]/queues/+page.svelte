@@ -2,15 +2,15 @@
 	import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { ApiError, api, type AnnotationQueue, type ScoreConfig } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import NewQueueDialog from '$lib/components/queues/NewQueueDialog.svelte';
-	import ProgressBar from '$lib/components/queues/ProgressBar.svelte';
-	import { Fold } from '$lib/fold.svelte';
-	import { count } from '$lib/format';
-	import { href, project } from '$lib/project.svelte';
+	import { ApiError, api, type AnnotationQueue, type ScoreConfig } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import NewQueueDialog from '#lib/components/queues/NewQueueDialog.svelte';
+	import ProgressBar from '#lib/components/queues/ProgressBar.svelte';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { count } from '#lib/format.js';
+	import { href, project } from '#lib/project.svelte.js';
 
 	// The review programmes of the project (spec 024 #10), whole and in name
 	// order over `GET /api/v1/queues`: a project has as many queues as it has

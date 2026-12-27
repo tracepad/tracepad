@@ -11,13 +11,13 @@ const getSetup = vi.fn();
 let token: string | null = 'a-setup-token';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/session', () => ({ begin: vi.fn() }));
-vi.mock('$lib/project.svelte', () => ({ bareTarget: (path: string) => path }));
-vi.mock('$lib/auth.svelte', () => ({
+vi.mock('#lib/session.js', () => ({ begin: vi.fn() }));
+vi.mock('#lib/project.svelte.js', () => ({ bareTarget: (path: string) => path }));
+vi.mock('#lib/auth.svelte.js', () => ({
 	LOGIN_ROUTE: '/login',
 	auth: { tokenFromFragment: () => token, stripFragment: vi.fn() }
 }));
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: { getSetup: () => getSetup(), setup: vi.fn() }
 }));

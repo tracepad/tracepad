@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ScoreConfig } from '$lib/api/client.svelte';
-	import type { ScoreForm } from '$lib/scores';
+	import type { ScoreConfig } from '#lib/api/client.svelte.js';
+	import type { ScoreForm } from '#lib/scores.js';
 	import Button from '../Button.svelte';
 
 	// The control a score's type dictates (spec 022 #4), extracted so that the

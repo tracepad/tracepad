@@ -2,17 +2,17 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import Ruler from '@lucide/svelte/icons/ruler';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { ApiError, api, type ScoreConfig } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import Folded from '$lib/components/Folded.svelte';
-	import ScoreConfigDialog from '$lib/components/evals/ScoreConfigDialog.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { trim } from '$lib/evals';
-	import { Fold } from '$lib/fold.svelte';
-	import { count } from '$lib/format';
-	import { project } from '$lib/project.svelte';
+	import { ApiError, api, type ScoreConfig } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import Folded from '#lib/components/Folded.svelte';
+	import ScoreConfigDialog from '#lib/components/evals/ScoreConfigDialog.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { trim } from '#lib/evals.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { count } from '#lib/format.js';
+	import { project } from '#lib/project.svelte.js';
 
 	// The score configs of the project, whole (spec 014 #25): what each score
 	// name means — its type, which way is better, what it admits. A form writes

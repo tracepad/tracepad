@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Trace } from '$lib/api/client.svelte';
-	import { cost, duration, timestamp } from '$lib/format';
-	import { href } from '$lib/project.svelte';
+	import type { Trace } from '#lib/api/client.svelte.js';
+	import { cost, duration, timestamp } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
 	import CopyButton from './CopyButton.svelte';
 
 	// What a panel says about the trace it has open (spec 026 #4): when it

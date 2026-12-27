@@ -1,11 +1,11 @@
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
 	import { goto } from '$app/navigation';
-	import type { Project } from '$lib/api/client.svelte';
-	import { auth } from '$lib/auth.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import NewProjectDialog from '$lib/components/settings/NewProjectDialog.svelte';
-	import { under } from '$lib/project.svelte';
+	import type { Project } from '#lib/api/client.svelte.js';
+	import { auth } from '#lib/auth.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import NewProjectDialog from '#lib/components/settings/NewProjectDialog.svelte';
+	import { under } from '#lib/project.svelte.js';
 
 	// An account that reaches no project (spec 029 #4): a fresh server after
 	// setup, every project deleted, or a member whose last membership went.

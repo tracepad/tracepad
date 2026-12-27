@@ -3,9 +3,9 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { untrack } from 'svelte';
-	import { ApiError, api, type Dataset } from '$lib/api/client.svelte';
-	import { itemBody, savedMessage, short } from '$lib/evals';
-	import { href } from '$lib/project.svelte';
+	import { ApiError, api, type Dataset } from '#lib/api/client.svelte.js';
+	import { itemBody, savedMessage, short } from '#lib/evals.js';
+	import { href } from '#lib/project.svelte.js';
 	import Button from '../Button.svelte';
 	import JsonEditor from '../json/JsonEditor.svelte';
 	import PageHeader from '../PageHeader.svelte';

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AnnotationItem, Score, ScoreConfig } from '$lib/api/client.svelte';
+import type { AnnotationItem, Score, ScoreConfig } from '#lib/api/client.svelte.js';
 import DeskForm from './DeskForm.svelte';
 
 // The desk's form (spec 024 #12): one control per score the queue asks for,

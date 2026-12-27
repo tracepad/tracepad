@@ -12,22 +12,22 @@
 		type AnnotationItem,
 		type AnnotationQueue,
 		type Trace
-	} from '$lib/api/client.svelte';
-	import { ITEM_STATUSES, readQueueItemFilters, queueItemSearch } from '$lib/api/queues';
-	import Button from '$lib/components/Button.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import ListingShell from '$lib/components/ListingShell.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PeekPanel from '$lib/components/PeekPanel.svelte';
-	import DeleteQueueDialog from '$lib/components/queues/DeleteQueueDialog.svelte';
-	import ProgressBar from '$lib/components/queues/ProgressBar.svelte';
-	import QueueItemTable from '$lib/components/queues/QueueItemTable.svelte';
-	import TraceDetail from '$lib/components/TraceDetail.svelte';
-	import TracePeekMeta from '$lib/components/TracePeekMeta.svelte';
-	import { asPage, Listing, UrlSpot, Walk } from '$lib/listing.svelte';
-	import { freshSearch } from '$lib/page';
-	import { href, project } from '$lib/project.svelte';
-	import { peekSearch, readPeek } from '$lib/peek';
+	} from '#lib/api/client.svelte.js';
+	import { ITEM_STATUSES, readQueueItemFilters, queueItemSearch } from '#lib/api/queues.js';
+	import Button from '#lib/components/Button.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import ListingShell from '#lib/components/ListingShell.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PeekPanel from '#lib/components/PeekPanel.svelte';
+	import DeleteQueueDialog from '#lib/components/queues/DeleteQueueDialog.svelte';
+	import ProgressBar from '#lib/components/queues/ProgressBar.svelte';
+	import QueueItemTable from '#lib/components/queues/QueueItemTable.svelte';
+	import TraceDetail from '#lib/components/TraceDetail.svelte';
+	import TracePeekMeta from '#lib/components/TracePeekMeta.svelte';
+	import { asPage, Listing, UrlSpot, Walk } from '#lib/listing.svelte.js';
+	import { freshSearch } from '#lib/page.js';
+	import { href, project } from '#lib/project.svelte.js';
+	import { peekSearch, readPeek } from '#lib/peek.js';
 
 	// One queue (spec 024 #11): what is done, by whom, what was skipped and
 	// why — and the two verbs a manager needs on a row. The peek is the trace,
@@ -91,9 +91,8 @@
 			obs: item?.observation_id ?? null
 		});
 		goto(`${page.url.pathname}${search}`, {
-			replaceState: id === null || peekID !== null,
-			keepFocus: true,
-			noScroll: true
+			replace: id === null || peekID !== null,
+			reset: false
 		});
 	}
 
@@ -121,7 +120,7 @@
 				`/queues/${encodeURIComponent(name)}`,
 				freshSearch(queueItemSearch(next), page.url.searchParams)
 			),
-			{ keepFocus: true }
+			{ reset: false }
 		);
 	}
 
@@ -133,7 +132,7 @@
 				`/queues/${encodeURIComponent(name)}`,
 				freshSearch(queueItemSearch(next), page.url.searchParams)
 			),
-			{ keepFocus: true }
+			{ reset: false }
 		);
 	}
 

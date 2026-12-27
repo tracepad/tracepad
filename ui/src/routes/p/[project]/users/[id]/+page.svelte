@@ -7,23 +7,23 @@
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ApiError, api, type DryRun, type Stats, type User } from '$lib/api/client.svelte';
-	import { presetRange, readBucket, readRange, type Range } from '$lib/api/range';
-	import { breakdown, buildSeries, type StatsBucket } from '$lib/api/stats';
-	import { readTab, USER_TABS, userPageSearch } from '$lib/api/users';
-	import BreakdownTable from '$lib/components/BreakdownTable.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import Chart from '$lib/components/Chart.svelte';
-	import ConfirmCard from '$lib/components/ConfirmCard.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import RangePicker from '$lib/components/RangePicker.svelte';
-	import { rememberedRange, rememberRange } from '$lib/range.svelte';
-	import UserSessionsTab from '$lib/components/users/UserSessionsTab.svelte';
-	import UserTracesTab from '$lib/components/users/UserTracesTab.svelte';
-	import { ErasureWatch, confirmErasure, describe, ended } from '$lib/erasure.svelte';
-	import { cost, count, duration, middleEllipsis, timestamp } from '$lib/format';
-	import { href, project } from '$lib/project.svelte';
+	import { ApiError, api, type DryRun, type Stats, type User } from '#lib/api/client.svelte.js';
+	import { presetRange, readBucket, readRange, type Range } from '#lib/api/range.js';
+	import { breakdown, buildSeries, type StatsBucket } from '#lib/api/stats.js';
+	import { readTab, USER_TABS, userPageSearch } from '#lib/api/users.js';
+	import BreakdownTable from '#lib/components/BreakdownTable.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Chart from '#lib/components/Chart.svelte';
+	import ConfirmCard from '#lib/components/ConfirmCard.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import RangePicker from '#lib/components/RangePicker.svelte';
+	import { rememberedRange, rememberRange } from '#lib/range.svelte.js';
+	import UserSessionsTab from '#lib/components/users/UserSessionsTab.svelte';
+	import UserTracesTab from '#lib/components/users/UserTracesTab.svelte';
+	import { ErasureWatch, confirmErasure, describe, ended } from '#lib/erasure.svelte.js';
+	import { cost, count, duration, middleEllipsis, timestamp } from '#lib/format.js';
+	import { href, project } from '#lib/project.svelte.js';
 
 	// One user (spec 023 #9). Every piece of it is a component the Stats and
 	// listing screens already have: the summary is `GET /api/v1/users/{id}`,
@@ -188,8 +188,7 @@
 	/** The window and the tab live in the URL, so the page is a link. */
 	function navigate(next: Partial<{ from: string; to: string; tab: string }>) {
 		goto(`${page.url.pathname}${userPageSearch(page.url.searchParams, next)}`, {
-			keepFocus: true,
-			noScroll: true
+			reset: false
 		});
 	}
 

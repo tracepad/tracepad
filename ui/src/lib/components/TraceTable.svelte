@@ -1,12 +1,12 @@
 <script lang="ts">
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import type { TraceRow } from '$lib/api/client.svelte';
-	import { ABSENT, cost, duration, timestamp, wait } from '$lib/format';
-	import { modified, selecting } from '$lib/peek';
-	import { billedTokens, compact, tokenClasses, tokensText } from '$lib/tokens';
-	import { Fold } from '$lib/fold.svelte';
-	import { href } from '$lib/project.svelte';
-	import { highlight, searchTerms } from '$lib/search';
+	import type { TraceRow } from '#lib/api/client.svelte.js';
+	import { ABSENT, cost, duration, timestamp, wait } from '#lib/format.js';
+	import { modified, selecting } from '#lib/peek.js';
+	import { billedTokens, compact, tokenClasses, tokensText } from '#lib/tokens.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { href } from '#lib/project.svelte.js';
+	import { highlight, searchTerms } from '#lib/search.js';
 	import Folded from './Folded.svelte';
 
 	// The listing, one row per trace, mapping 1:1 onto what

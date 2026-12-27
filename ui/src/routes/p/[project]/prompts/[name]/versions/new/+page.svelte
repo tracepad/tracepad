@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { api } from '$lib/api/client.svelte';
-	import EditorOnly from '$lib/components/EditorOnly.svelte';
-	import PromptEditor from '$lib/components/prompts/PromptEditor.svelte';
+	import { api } from '#lib/api/client.svelte.js';
+	import EditorOnly from '#lib/components/EditorOnly.svelte';
+	import PromptEditor from '#lib/components/prompts/PromptEditor.svelte';
 
 	// A new version of an existing name (spec 021 #4), prefilled from `?from=V`
 	// — the version on screen when *New version* was pressed — or the latest.

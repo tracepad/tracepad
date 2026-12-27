@@ -5,9 +5,9 @@
 	import { DropdownMenu } from 'bits-ui';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api, type Project } from '$lib/api/client.svelte';
-	import { auth } from '$lib/auth.svelte';
-	import { project, switchTarget, under } from '$lib/project.svelte';
+	import { api, type Project } from '#lib/api/client.svelte.js';
+	import { auth } from '#lib/auth.svelte.js';
+	import { project, switchTarget, under } from '#lib/project.svelte.js';
 	import NewProjectDialog from './settings/NewProjectDialog.svelte';
 
 	// The switcher (spec 029 #5), where the sidebar used to print the name:

@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 // The trace listing's own logic: which filters exist and how they travel in
 // the URL. Pure, because that is what makes it worth testing without a DOM.
 
@@ -73,7 +75,7 @@ export function sendable(name: FilterName, value: string): boolean {
 	return name !== 'min_tokens' || /^\d+$/.test(value);
 }
 
-export function readFilters(params: URLSearchParams): TraceFilters {
+export function readFilters(params: ReadonlyURLSearchParams): TraceFilters {
 	const filters: TraceFilters = {};
 	for (const name of TRACE_FILTERS) {
 		if (name === 'tag') {

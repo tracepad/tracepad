@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { api, type DryRun, type Erasure, type Project } from '$lib/api/client.svelte';
+	import { api, type DryRun, type Erasure, type Project } from '#lib/api/client.svelte.js';
 	import {
 		ERASURE_POLL_MS,
 		ErasureWatch,
@@ -7,8 +7,8 @@
 		describe,
 		ended,
 		stage
-	} from '$lib/erasure.svelte';
-	import { count, relative } from '$lib/format';
+	} from '#lib/erasure.svelte.js';
+	import { count, relative } from '#lib/format.js';
 	import ConfirmCard from '../ConfirmCard.svelte';
 	import Card from './Card.svelte';
 	import ViewerNote from './ViewerNote.svelte';

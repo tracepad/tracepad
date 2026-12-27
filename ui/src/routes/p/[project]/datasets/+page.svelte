@@ -1,17 +1,17 @@
 <script lang="ts">
 	import Database from '@lucide/svelte/icons/database';
-	import { api, type Dataset } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import Folded from '$lib/components/Folded.svelte';
-	import NewDatasetDialog from '$lib/components/evals/NewDatasetDialog.svelte';
-	import ListingCount from '$lib/components/ListingCount.svelte';
-	import ListingShell from '$lib/components/ListingShell.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { Fold } from '$lib/fold.svelte';
-	import { count, counted, timestamp } from '$lib/format';
-	import { asPage, Listing, UrlSpot } from '$lib/listing.svelte';
-	import { href, project } from '$lib/project.svelte';
+	import { api, type Dataset } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import Folded from '#lib/components/Folded.svelte';
+	import NewDatasetDialog from '#lib/components/evals/NewDatasetDialog.svelte';
+	import ListingCount from '#lib/components/ListingCount.svelte';
+	import ListingShell from '#lib/components/ListingShell.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { count, counted, timestamp } from '#lib/format.js';
+	import { asPage, Listing, UrlSpot } from '#lib/listing.svelte.js';
+	import { href, project } from '#lib/project.svelte.js';
 
 	// The datasets of the project over `GET /api/v1/datasets` (spec 016,
 	// Application contract): the shared listing (#3) with no count, because

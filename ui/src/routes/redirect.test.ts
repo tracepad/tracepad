@@ -21,12 +21,12 @@ type Load = (event: {
 /** A session that reaches the given projects, with the redirect loads on top. */
 async function signedIn(...projects: { id: string; name: string }[]) {
 	vi.resetModules();
-	const { auth } = await import('$lib/auth.svelte');
+	const { auth } = await import('#lib/auth.svelte.js');
 	auth.adopt({
 		account: { id: 'acc1', email: 'her@example.com', name: '', owner: false, preferences: {} },
 		projects: projects.map((one) => ({ ...one, role: 'editor' as const }))
 	});
-	const { project } = await import('$lib/project.svelte');
+	const { project } = await import('#lib/project.svelte.js');
 	const root = (await import('./+page')).load as unknown as Load;
 	const rest = (await import('./[...path]/+page')).load as unknown as Load;
 	const landing = (await import('./p/+page')).load as unknown as Load;

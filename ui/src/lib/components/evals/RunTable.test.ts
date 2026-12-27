@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import type { Run } from '$lib/api/client.svelte';
+import type { Run } from '#lib/api/client.svelte.js';
 import { boxWidth } from '../../../tests/box';
 import RunTable from './RunTable.svelte';
 

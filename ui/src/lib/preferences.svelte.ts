@@ -1,6 +1,6 @@
-import { ApiError, api } from '$lib/api/client.svelte';
-import { auth } from '$lib/auth.svelte';
-import { arrangementOf, withArrangement, type Arrangement } from '$lib/dashboard';
+import { ApiError, api } from '#lib/api/client.svelte.js';
+import { auth } from '#lib/auth.svelte.js';
+import { arrangementOf, withArrangement, type Arrangement } from '#lib/dashboard.js';
 
 // The dashboard's arrangement, read from and written to the account's
 // preferences (spec 034 #9). The account is read once on load with the rest

@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 // The query state the peek panel owns on a listing URL (spec 008 #2), and the
 // two small decisions every listing that has a panel has to make the same way:
 // which click is ours to intercept, and what "the next row" means.
@@ -22,7 +24,7 @@ export type PeekState = {
 	trace: string | null;
 };
 
-export function readPeek(search: URLSearchParams): PeekState {
+export function readPeek(search: ReadonlyURLSearchParams): PeekState {
 	return { peek: search.get(PEEK), trace: search.get(TRACE) };
 }
 
@@ -37,10 +39,10 @@ export function readPeek(search: URLSearchParams): PeekState {
  * must not leave a `trace` behind for the next open to inherit.
  */
 export function peekSearch(
-	search: URLSearchParams,
+	search: ReadonlyURLSearchParams,
 	next: Partial<Record<(typeof OWNED)[number], string | null>> = {}
 ): string {
-	const params = new URLSearchParams(search);
+	const params = new URLSearchParams([...search]);
 	for (const key of OWNED) {
 		const value = next[key];
 		if (value) params.set(key, value);

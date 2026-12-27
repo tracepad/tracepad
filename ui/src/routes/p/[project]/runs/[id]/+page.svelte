@@ -12,27 +12,27 @@
 		type RunItem,
 		type RunWithSummary,
 		type Trace
-	} from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import ConfirmDialog from '$lib/components/ConfirmDialog.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import Folded from '$lib/components/Folded.svelte';
-	import RunItemDetail from '$lib/components/evals/RunItemDetail.svelte';
-	import StatusChip from '$lib/components/evals/StatusChip.svelte';
-	import Summary from '$lib/components/evals/Summary.svelte';
-	import ListingShell from '$lib/components/ListingShell.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PeekPanel from '$lib/components/PeekPanel.svelte';
-	import TraceDetail from '$lib/components/TraceDetail.svelte';
-	import TracePeekMeta from '$lib/components/TracePeekMeta.svelte';
-	import { compareHref, NO_ITEM, runItemKey, scoreText, short } from '$lib/evals';
-	import { Fold } from '$lib/fold.svelte';
-	import { count, counted, timestamp } from '$lib/format';
-	import { asPage, Listing, UrlSpot, Walk } from '$lib/listing.svelte';
-	import { freshSearch } from '$lib/page';
-	import { project } from '$lib/project.svelte';
-	import { peekSearch, readPeek } from '$lib/peek';
-	import { href } from '$lib/project.svelte';
+	} from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import Folded from '#lib/components/Folded.svelte';
+	import RunItemDetail from '#lib/components/evals/RunItemDetail.svelte';
+	import StatusChip from '#lib/components/evals/StatusChip.svelte';
+	import Summary from '#lib/components/evals/Summary.svelte';
+	import ListingShell from '#lib/components/ListingShell.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PeekPanel from '#lib/components/PeekPanel.svelte';
+	import TraceDetail from '#lib/components/TraceDetail.svelte';
+	import TracePeekMeta from '#lib/components/TracePeekMeta.svelte';
+	import { compareHref, NO_ITEM, runItemKey, scoreText, short } from '#lib/evals.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { count, counted, timestamp } from '#lib/format.js';
+	import { asPage, Listing, UrlSpot, Walk } from '#lib/listing.svelte.js';
+	import { freshSearch } from '#lib/page.js';
+	import { project } from '#lib/project.svelte.js';
+	import { peekSearch, readPeek } from '#lib/peek.js';
+	import { href } from '#lib/project.svelte.js';
 
 	// One run (spec 016, Application contract): the header, the summary the
 	// server computed (spec 014 #11, #12), and its items with the attempts the
@@ -160,7 +160,7 @@
 	/** Deepening pushes one history entry; moving sideways or up replaces (spec 008 #6). */
 	function move(next: { peek: string | null; trace?: string | null }, deeper: boolean) {
 		const search = peekSearch(page.url.searchParams, next);
-		goto(`${page.url.pathname}${search}`, { replaceState: !deeper, keepFocus: true, noScroll: true });
+		goto(`${page.url.pathname}${search}`, { replace: !deeper, reset: false });
 	}
 	const peek = (item: string | null) => move({ peek: item }, item !== null && peekID === null);
 	const drill = (traceID: string | null) => move({ peek: peekID, trace: traceID }, traceID !== null);
@@ -168,7 +168,7 @@
 	/** The unknown toggle is a fresh listing at the same size. */
 	function showUnknown(on: boolean) {
 		goto(`${page.url.pathname}${freshSearch(on ? '?unknown=true' : '', page.url.searchParams)}`, {
-			keepFocus: true
+			reset: false
 		});
 	}
 

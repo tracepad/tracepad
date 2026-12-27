@@ -2,11 +2,11 @@
 	import ClipboardCheck from '@lucide/svelte/icons/clipboard-check';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import { Popover } from 'bits-ui';
-	import { ApiError, api, type AnnotationQueue, type QueueTarget } from '$lib/api/client.svelte';
-	import { count } from '$lib/format';
-	import { href } from '$lib/project.svelte';
-	import { FROM_TRACES_CAP } from '$lib/queues';
-	import type { TraceFilters } from '$lib/api/traces';
+	import { ApiError, api, type AnnotationQueue, type QueueTarget } from '#lib/api/client.svelte.js';
+	import { count } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
+	import { FROM_TRACES_CAP } from '#lib/queues.js';
+	import type { TraceFilters } from '#lib/api/traces.js';
 	import Button from '../Button.svelte';
 
 	// *Add to queue* at the two surfaces the choice is made (spec 024 #13): the

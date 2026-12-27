@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 // The session listing's own logic: which filters exist and how they travel in
 // the URL. The trace listing's `traces.ts` is the model; the two are separate
 // because the endpoints are — a session takes four filters, not nine, and a
@@ -21,7 +23,7 @@ export type SessionFilters = {
 };
 
 /** Reads the filters out of a URL, so every view is a link. */
-export function readSessionFilters(params: URLSearchParams): SessionFilters {
+export function readSessionFilters(params: ReadonlyURLSearchParams): SessionFilters {
 	const filters: SessionFilters = {};
 	for (const name of SESSION_FILTERS) {
 		const value = params.get(name)?.trim();

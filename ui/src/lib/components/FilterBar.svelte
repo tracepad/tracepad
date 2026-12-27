@@ -1,7 +1,7 @@
 <script lang="ts" module>
-	import { facetChip, readList } from '$lib/api/facets';
-	import { sendable, TRACE_FILTERS, type FilterName, type TraceFilters } from '$lib/api/traces';
-	import { OBSERVATION_TYPES } from '$lib/observations';
+	import { facetChip, readList } from '#lib/api/facets.js';
+	import { sendable, TRACE_FILTERS, type FilterName, type TraceFilters } from '#lib/api/traces.js';
+	import { OBSERVATION_TYPES } from '#lib/observations.js';
 
 	type Field = {
 		label: string;
@@ -108,12 +108,12 @@
 	import ListFilter from '@lucide/svelte/icons/list-filter';
 	import X from '@lucide/svelte/icons/x';
 	import { Popover } from 'bits-ui';
-	import { writeList, type FacetField } from '$lib/api/facets';
-	import { FacetValues } from '$lib/facets.svelte';
+	import { writeList, type FacetField } from '#lib/api/facets.js';
+	import { FacetValues } from '#lib/facets.svelte.js';
 	import Button from './Button.svelte';
 	import FacetField_ from './FacetField.svelte';
 	import RangePicker from './RangePicker.svelte';
-	import { rememberRange } from '$lib/range.svelte';
+	import { rememberRange } from '#lib/range.svelte.js';
 	import SearchBox from './SearchBox.svelte';
 
 	// The filter bar is a mirror of `GET /api/v1/traces` (Application

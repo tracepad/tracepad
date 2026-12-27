@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { PASSWORD_HINT, passwordProblem, said } from '$lib/accounts';
-	import { api } from '$lib/api/client.svelte';
-	import { auth } from '$lib/auth.svelte';
-	import AuthScreen from '$lib/components/auth/AuthScreen.svelte';
-	import Explanation from '$lib/components/auth/Explanation.svelte';
-	import Field from '$lib/components/auth/Field.svelte';
-	import { bareTarget } from '$lib/project.svelte';
-	import { begin } from '$lib/session';
+	import { PASSWORD_HINT, passwordProblem, said } from '#lib/accounts.js';
+	import { api } from '#lib/api/client.svelte.js';
+	import { auth } from '#lib/auth.svelte.js';
+	import AuthScreen from '#lib/components/auth/AuthScreen.svelte';
+	import Explanation from '#lib/components/auth/Explanation.svelte';
+	import Field from '#lib/components/auth/Field.svelte';
+	import { bareTarget } from '#lib/project.svelte.js';
+	import { begin } from '#lib/session.js';
 
 	// The first owner (spec 028 #9). The server prints this link at every start
 	// while nobody can sign in, and the token rides in the fragment — which a
@@ -64,7 +64,7 @@
 		try {
 			await api.setup({ token, email: email.trim(), password, name: name.trim() });
 			await begin();
-			await goto(bareTarget('/dashboard'), { replaceState: true });
+			await goto(bareTarget('/dashboard'), { replace: true });
 		} catch (cause) {
 			error = said(cause, 'Something went wrong setting this server up.');
 		} finally {

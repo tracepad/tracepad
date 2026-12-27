@@ -1,9 +1,9 @@
 <script lang="ts">
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { ApiError, api, type DatasetItem, type ItemVersions } from '$lib/api/client.svelte';
-	import { ABSENT, timestamp } from '$lib/format';
-	import { href, project } from '$lib/project.svelte';
+	import { ApiError, api, type DatasetItem, type ItemVersions } from '#lib/api/client.svelte.js';
+	import { ABSENT, timestamp } from '#lib/format.js';
+	import { href, project } from '#lib/project.svelte.js';
 	import Button from '../Button.svelte';
 	import ConfirmDialog from '../ConfirmDialog.svelte';
 	import JsonView from '../json/JsonView.svelte';

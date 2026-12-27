@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { said } from '$lib/accounts';
-	import { api } from '$lib/api/client.svelte';
-	import { returnTo } from '$lib/auth.svelte';
-	import AuthScreen from '$lib/components/auth/AuthScreen.svelte';
-	import Field from '$lib/components/auth/Field.svelte';
-	import { begin } from '$lib/session';
+	import { said } from '#lib/accounts.js';
+	import { api } from '#lib/api/client.svelte.js';
+	import { returnTo } from '#lib/auth.svelte.js';
+	import AuthScreen from '#lib/components/auth/AuthScreen.svelte';
+	import Field from '#lib/components/auth/Field.svelte';
+	import { begin } from '#lib/session.js';
 
 	// An email and a password (spec 028 #13). No key is accepted here any more:
 	// a project key is what a program holds, and a person holds an account.
@@ -31,7 +31,7 @@
 		try {
 			await api.login(email.trim(), password);
 			await begin();
-			await goto(next, { replaceState: true });
+			await goto(next, { replace: true });
 		} catch (cause) {
 			error = said(cause, 'Something went wrong signing in.');
 		} finally {

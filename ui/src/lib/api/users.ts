@@ -1,4 +1,6 @@
-import { pageSearch, readPage } from '$lib/page';
+import type { ReadonlyURLSearchParams } from '$app/state';
+
+import { pageSearch, readPage } from '#lib/page.js';
 
 // The user screens' own logic: which filters the listing has, which sorts the
 // endpoint offers, and how the listing's and the page's state travel in the
@@ -44,7 +46,7 @@ export type UserFilters = {
 };
 
 /** Reads them out of a URL, so every view is a link. */
-export function readUserFilters(params: URLSearchParams): UserFilters {
+export function readUserFilters(params: ReadonlyURLSearchParams): UserFilters {
 	const filters: UserFilters = {};
 	for (const name of USER_FILTERS) {
 		const value = params.get(name)?.trim();
@@ -82,7 +84,7 @@ export const USER_TABS = ['sessions', 'traces'] as const;
 export type UserTab = (typeof USER_TABS)[number];
 
 /** Which tab the URL names; anything else is the default. */
-export function readTab(params: URLSearchParams): UserTab {
+export function readTab(params: ReadonlyURLSearchParams): UserTab {
 	const asked = params.get('tab');
 	return USER_TABS.includes(asked as UserTab) ? (asked as UserTab) : 'sessions';
 }
@@ -98,10 +100,10 @@ export function readTab(params: URLSearchParams): UserTab {
  * closes the panel, whose row belongs to the tab being left.
  */
 export function userPageSearch(
-	params: URLSearchParams,
+	params: ReadonlyURLSearchParams,
 	next: Partial<{ from: string; to: string; tab: string }>
 ): string {
-	const carried = new URLSearchParams(params);
+	const carried = new URLSearchParams([...params]);
 	for (const [name, value] of Object.entries(next)) {
 		if (value) carried.set(name, value);
 		else carried.delete(name);

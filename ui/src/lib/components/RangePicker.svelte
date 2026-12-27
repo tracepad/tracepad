@@ -9,8 +9,8 @@
 		type CalendarDate,
 		type DateValue
 	} from '@internationalized/date';
-	import { PRESETS, matchPreset, type Range } from '$lib/api/range';
-	import { timestamp } from '$lib/format';
+	import { PRESETS, matchPreset, type Range } from '#lib/api/range.js';
+	import { timestamp } from '#lib/format.js';
 	import Button from './Button.svelte';
 
 	// The one time-window control in the app (spec 007 #7). Stats and the

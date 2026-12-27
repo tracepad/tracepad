@@ -2,7 +2,7 @@
 	import ArrowDownRight from '@lucide/svelte/icons/arrow-down-right';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import Minus from '@lucide/svelte/icons/minus';
-	import type { SummaryFigure } from '$lib/api/stats';
+	import type { SummaryFigure } from '#lib/api/stats.js';
 	import BlockIcon from './BlockIcon.svelte';
 
 	// One tile of the summary row (spec 034 #2): the label, the figure large

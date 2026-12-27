@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import EditorOnly from '$lib/components/EditorOnly.svelte';
-	import ItemEditor from '$lib/components/evals/ItemEditor.svelte';
+	import EditorOnly from '#lib/components/EditorOnly.svelte';
+	import ItemEditor from '#lib/components/evals/ItemEditor.svelte';
 
 	// One case, edited (spec 016 #5). The dataset and the item are both in the
 	// path: an existing item belongs where it is, and moving it between

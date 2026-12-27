@@ -1,10 +1,10 @@
-import { page } from '$app/state';
-import type { Membership } from '$lib/api/client.svelte';
-import { auth } from '$lib/auth.svelte';
-import { CURSOR, DIRECTION } from '$lib/page';
-import { OBS, PEEK, TRACE } from '$lib/peek';
-import { PREFIX, under, within } from '$lib/paths';
-import { SCREENS } from '$lib/screens';
+import { page, type ReadonlyURL } from '$app/state';
+import type { Membership } from '#lib/api/client.svelte.js';
+import { auth } from '#lib/auth.svelte.js';
+import { CURSOR, DIRECTION } from '#lib/page.js';
+import { OBS, PEEK, TRACE } from '#lib/peek.js';
+import { PREFIX, under, within } from '#lib/paths.js';
+import { SCREENS } from '#lib/screens.js';
 
 // Which project is on screen: the one in the URL (spec 029 #2). Every screen
 // inside the shell lives under `/p/{id}` (#1), so the answer is a route
@@ -114,7 +114,7 @@ const KEPT_SEGMENTS = new Set([...SCREENS.map((screen) => screen.href.slice(1)),
  * is no section to keep, and the switch lands on the project's dashboard
  * (spec 034 #1).
  */
-export function switchTarget(url: URL, id: string): string {
+export function switchTarget(url: ReadonlyURL, id: string): string {
 	if (within(url.pathname) === url.pathname) return under('/dashboard', id);
 	const segments = within(url.pathname).split('/').filter(Boolean);
 	const section = segments[0] && KEPT_SEGMENTS.has(segments[0]) ? segments[0] : 'dashboard';

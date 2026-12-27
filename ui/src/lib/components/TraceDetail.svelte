@@ -5,17 +5,17 @@
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ApiError, api, type Observation, type Trace } from '$lib/api/client.svelte';
-	import { ABSENT } from '$lib/format';
-	import { omittedNotice } from '$lib/observations';
-	import { observationIDs, splitScores } from '$lib/scores';
-	import { Scores } from '$lib/scores.svelte';
+	import { ApiError, api, type Observation, type Trace } from '#lib/api/client.svelte.js';
+	import { ABSENT } from '#lib/format.js';
+	import { omittedNotice } from '#lib/observations.js';
+	import { observationIDs, splitScores } from '#lib/scores.js';
+	import { Scores } from '#lib/scores.svelte.js';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import Button from './Button.svelte';
 	import JsonView from './json/JsonView.svelte';
 	import AddToQueue from './queues/AddToQueue.svelte';
 	import DeleteTraceDialog from './traces/DeleteTraceDialog.svelte';
-	import { href, project } from '$lib/project.svelte';
+	import { href, project } from '#lib/project.svelte.js';
 	import ObservationDetail from './ObservationDetail.svelte';
 	import ScoresBlock from './scores/ScoresBlock.svelte';
 	import TraceTree from './TraceTree.svelte';
@@ -138,9 +138,9 @@
 	});
 
 	function select(observationID: string, activate: boolean) {
-		const search = new URLSearchParams(page.url.searchParams);
+		const search = new URLSearchParams(page.url.search);
 		search.set('obs', observationID);
-		goto(`?${search}`, { replaceState: true, keepFocus: true, noScroll: true });
+		goto(`?${search}`, { replace: true, reset: false });
 		if (activate) pane = 'detail';
 	}
 </script>

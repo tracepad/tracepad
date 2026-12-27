@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
-import type { DatasetItem, SessionRow, UserRow } from '$lib/api/client.svelte';
+import type { DatasetItem, SessionRow, UserRow } from '#lib/api/client.svelte.js';
 import { boxWidth } from '../../tests/box';
 import { tooltipOver } from '../../tests/tooltip';
 import ItemTable from './evals/ItemTable.svelte';
@@ -12,7 +12,7 @@ import UserTable from './UserTable.svelte';
 // folds the rest under the row's name with what each value counts, and in a
 // box as wide as the table is the table it always was.
 
-vi.mock('$lib/project.svelte', () => ({ href: (path: string) => path }));
+vi.mock('#lib/project.svelte.js', () => ({ href: (path: string) => path }));
 
 
 const heads = () => screen.getAllByRole('columnheader').map((one) => one.textContent?.trim());

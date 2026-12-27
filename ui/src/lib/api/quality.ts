@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 import type { ScoreBucket, ScoreConfig, ScoreSeries } from './client.svelte';
 import { key } from './stats';
 import type { Bucket } from './range';
@@ -302,7 +304,7 @@ function boundary(instant: string | undefined, step: number, offsetMs = 0): numb
  * key, which is how "back to the overview" is written.
  */
 export function qualitySearch(
-	params: URLSearchParams,
+	params: ReadonlyURLSearchParams,
 	next: Partial<Record<(typeof QUALITY_FILTERS)[number], string>>
 ): string {
 	const carried = new URLSearchParams();

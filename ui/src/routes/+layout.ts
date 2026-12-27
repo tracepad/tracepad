@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
-import { auth, INVITE_ROUTE, LOGIN_ROUTE, OUTSIDE_THE_SHELL, SETUP_ROUTE } from '$lib/auth.svelte';
-import { bootstrap, needsSetup } from '$lib/session';
-import { theme } from '$lib/theme.svelte';
+import { auth, INVITE_ROUTE, LOGIN_ROUTE, OUTSIDE_THE_SHELL, SETUP_ROUTE } from '#lib/auth.svelte.js';
+import { bootstrap, needsSetup } from '#lib/session.js';
+import { theme } from '#lib/theme.svelte.js';
 import type { LayoutLoad } from './$types';
 
 // A pure SPA (spec 006 Decision 1): the Go binary serves static files and the

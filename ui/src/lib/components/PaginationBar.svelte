@@ -3,8 +3,8 @@
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import ChevronsLeft from '@lucide/svelte/icons/chevrons-left';
 	import ChevronsRight from '@lucide/svelte/icons/chevrons-right';
-	import { PAGE_SIZES } from '$lib/page';
-	import { count as formatCount } from '$lib/format';
+	import { PAGE_SIZES } from '#lib/page.js';
+	import { count as formatCount } from '#lib/format.js';
 
 	// The bar under every listing (spec 009 #8): how big a page is, how much is
 	// on it, and the four ways to move.

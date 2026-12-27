@@ -1,11 +1,11 @@
 <script lang="ts">
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import type { SessionRow } from '$lib/api/client.svelte';
-	import { Fold } from '$lib/fold.svelte';
-	import { ABSENT, cost, count, counted, timestamp } from '$lib/format';
-	import { modified, selecting } from '$lib/peek';
-	import { href } from '$lib/project.svelte';
-	import { billedTokens, compact, tokenClasses, tokensText } from '$lib/tokens';
+	import type { SessionRow } from '#lib/api/client.svelte.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { ABSENT, cost, count, counted, timestamp } from '#lib/format.js';
+	import { modified, selecting } from '#lib/peek.js';
+	import { href } from '#lib/project.svelte.js';
+	import { billedTokens, compact, tokenClasses, tokensText } from '#lib/tokens.js';
 	import Folded from './Folded.svelte';
 
 	// The session listing, one row per session, mapping 1:1 onto what

@@ -2,7 +2,7 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { AlertDialog } from 'bits-ui';
-	import { ApiError } from '$lib/api/client.svelte';
+	import { ApiError } from '#lib/api/client.svelte.js';
 	import Button from './Button.svelte';
 
 	// The cheap destruction (spec 016 #6): a dialog that names the consequence

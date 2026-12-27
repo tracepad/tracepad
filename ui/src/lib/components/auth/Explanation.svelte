@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LOGIN_ROUTE } from '$lib/auth.svelte';
+	import { LOGIN_ROUTE } from '#lib/auth.svelte.js';
 	import BrandMark from '../BrandMark.svelte';
 
 	// What `/setup` shows once this server has an owner, and what `/invite`

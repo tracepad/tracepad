@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 // The query state a paginated listing owns (spec 009 #1): how big a page is,
 // where it sits, and which way it was reached. Pure functions over a
 // `URLSearchParams`, like the peek panel's own state beside it — the two share
@@ -23,7 +25,7 @@ export type PageState = {
 /** What `GET /api/v1/traces` accepts; the steps above are the common ones. */
 const MAX_PAGE_SIZE = 500;
 
-export function readPage(search: URLSearchParams): PageState {
+export function readPage(search: ReadonlyURLSearchParams): PageState {
 	const raw = Number(search.get(LIMIT));
 	// Any size the API takes, not only the ones the control offers: the URL
 	// is a link somebody can hand-edit, and refusing a size the server would
@@ -48,8 +50,8 @@ export function readPage(search: URLSearchParams): PageState {
  * spelled out: a URL should carry what somebody chose, not the state of the
  * world.
  */
-export function pageSearch(search: URLSearchParams, next: Partial<PageState> = {}): string {
-	const params = new URLSearchParams(search);
+export function pageSearch(search: ReadonlyURLSearchParams, next: Partial<PageState> = {}): string {
+	const params = new URLSearchParams([...search]);
 	for (const key of OWNED) params.delete(key);
 	if (next.limit !== undefined && next.limit !== DEFAULT_PAGE_SIZE) {
 		params.set(LIMIT, String(next.limit));
@@ -68,7 +70,7 @@ export function pageSearch(search: URLSearchParams, next: Partial<PageState> = {
  */
 export function freshSearch(
 	search: string,
-	from: URLSearchParams,
+	from: ReadonlyURLSearchParams,
 	extra: Record<string, string> = {}
 ): string {
 	const params = new URLSearchParams(search);

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import type { UserRow } from '$lib/api/client.svelte';
-	import { Fold } from '$lib/fold.svelte';
-	import { ABSENT, cost, count, counted, middleEllipsis, timestamp } from '$lib/format';
-	import { href } from '$lib/project.svelte';
-	import { billedTokens, compact, tokenClasses, tokensText } from '$lib/tokens';
+	import type { UserRow } from '#lib/api/client.svelte.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { ABSENT, cost, count, counted, middleEllipsis, timestamp } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
+	import { billedTokens, compact, tokenClasses, tokensText } from '#lib/tokens.js';
 	import CopyButton from './CopyButton.svelte';
 	import Folded from './Folded.svelte';
 

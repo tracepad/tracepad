@@ -2,7 +2,7 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { Dialog } from 'bits-ui';
-	import { ApiError, api, type ScoreConfig } from '$lib/api/client.svelte';
+	import { ApiError, api, type ScoreConfig } from '#lib/api/client.svelte.js';
 	import {
 		DATA_TYPES,
 		DIRECTIONS,
@@ -17,7 +17,7 @@
 		type ConfigForm,
 		type DataType,
 		type Direction
-	} from '$lib/api/score-configs';
+	} from '#lib/api/score-configs.js';
 	import Button from '../Button.svelte';
 
 	// What a score name means, as a form (spec 016 #9). The endpoint is

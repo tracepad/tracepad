@@ -11,8 +11,8 @@ import SquareChartGantt from '@lucide/svelte/icons/square-chart-gantt';
 import Users from '@lucide/svelte/icons/users';
 import type { Component } from 'svelte';
 import { page } from '$app/state';
-import { within } from '$lib/paths';
-import { SCREENS, type Screen } from '$lib/screens';
+import { within } from '#lib/paths.js';
+import { SCREENS, type Screen } from '#lib/screens.js';
 
 export type Item = {
 	href: string;

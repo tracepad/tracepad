@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { RunWithSummary } from '$lib/api/client.svelte';
-	import { scoreType, trim } from '$lib/evals';
-	import { Fold } from '$lib/fold.svelte';
-	import { ABSENT, cost, count, counted, duration } from '$lib/format';
-	import { href } from '$lib/project.svelte';
+	import type { RunWithSummary } from '#lib/api/client.svelte.js';
+	import { scoreType, trim } from '#lib/evals.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { ABSENT, cost, count, counted, duration } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
 	import Folded from '../Folded.svelte';
 
 	// A run's summary as the server computed it (spec 014 API contract →

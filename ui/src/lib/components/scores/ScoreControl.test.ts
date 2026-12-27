@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import type { ScoreConfig } from '$lib/api/client.svelte';
-import { emptyScoreForm, type ScoreForm } from '$lib/scores';
+import type { ScoreConfig } from '#lib/api/client.svelte.js';
+import { emptyScoreForm, type ScoreForm } from '#lib/scores.js';
 import ScoreControl from './ScoreControl.svelte';
 
 // The control the config dictates, tested where it now lives (spec 024 #12).

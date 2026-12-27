@@ -3,7 +3,7 @@ import { ApiError, api, type Score, type ScoreConfig, type ScoreFilters } from '
 // The one read the score blocks stand on (spec 022 #1, #2): a target's scores,
 // asked for once beside the thing being read, plus the configs that say what
 // their names mean. Two screens open it — a trace and a session — so it lives
-// here rather than twice inside components, the way `$lib/listing.svelte.ts`
+// here rather than twice inside components, the way `#lib/listing.svelte.ts`
 // holds the listing all three tables share.
 
 /** The endpoint's ceiling, and this block's page (#1). */

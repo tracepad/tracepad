@@ -31,7 +31,7 @@ const eraseUserData = vi.fn(async (_project: string, user: string, confirm?: str
 );
 const erasures = vi.fn(async () => ({ erasures: [] }));
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: {
 		eraseUserData: (...args: unknown[]) =>

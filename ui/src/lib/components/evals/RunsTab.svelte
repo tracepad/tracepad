@@ -1,8 +1,8 @@
 <script lang="ts">
 	import FlaskConical from '@lucide/svelte/icons/flask-conical';
 	import { page } from '$app/state';
-	import { api, type Dataset, type Run } from '$lib/api/client.svelte';
-	import { asPage, Listing, UrlSpot } from '$lib/listing.svelte';
+	import { api, type Dataset, type Run } from '#lib/api/client.svelte.js';
+	import { asPage, Listing, UrlSpot } from '#lib/listing.svelte.js';
 	import CopyButton from '../CopyButton.svelte';
 	import ListingShell from '../ListingShell.svelte';
 	import RunTable from './RunTable.svelte';

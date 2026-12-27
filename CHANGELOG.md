@@ -13,6 +13,9 @@ their own headings.
 
 ### Security
 
+- The UI now builds with SvelteKit 3 and adapter-static 4, clearing
+  advisories for remote functions, enhanced forms and prerendering.
+  Tracepad still serves a static single-page application from Go.
 - The server now uses `klauspost/compress` 1.21.0. Its zstd decoder
   handles malformed two-block frames without panicking when reading
   stored payloads ([GHSA-fpmh-frq8-7rj8](https://github.com/advisories/GHSA-fpmh-frq8-7rj8)).

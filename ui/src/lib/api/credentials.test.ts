@@ -44,8 +44,8 @@ const ME = {
 async function fresh() {
 	vi.resetModules();
 	const { api, ApiError } = await import('./client.svelte');
-	const { auth } = await import('$lib/auth.svelte');
-	const { project } = await import('$lib/project.svelte');
+	const { auth } = await import('#lib/auth.svelte.js');
+	const { project } = await import('#lib/project.svelte.js');
 	auth.adopt(ME);
 	params.current = { project: PROJECT };
 	return { api, ApiError, auth, project };

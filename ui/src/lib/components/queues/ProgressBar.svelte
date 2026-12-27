@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { AnnotationQueue } from '$lib/api/client.svelte';
-	import { count } from '$lib/format';
-	import { progress } from '$lib/queues';
+	import type { AnnotationQueue } from '#lib/api/client.svelte.js';
+	import { count } from '#lib/format.js';
+	import { progress } from '#lib/queues.js';
 
 	// How far a queue has got (spec 024 #10): completed filled, skipped
 	// hatched, the rest waiting. The hatch is what keeps *done* honest — a

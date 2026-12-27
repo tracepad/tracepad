@@ -2,8 +2,8 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import type { Snippet } from 'svelte';
-	import { ApiError, type DryRun } from '$lib/api/client.svelte';
-	import { count, timestamp } from '$lib/format';
+	import { ApiError, type DryRun } from '#lib/api/client.svelte.js';
+	import { count, timestamp } from '#lib/format.js';
 	import Button from './Button.svelte';
 
 	// Every destructive act in this interface, rendered the same way (spec 007

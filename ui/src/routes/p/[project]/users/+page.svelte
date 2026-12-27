@@ -3,16 +3,16 @@
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api, type UserRow } from '$lib/api/client.svelte';
-	import { readUserFilters, sortInForce, USER_SORTS, userSearch, type UserFilters } from '$lib/api/users';
-	import Button from '$lib/components/Button.svelte';
-	import ListingCount from '$lib/components/ListingCount.svelte';
-	import ListingShell from '$lib/components/ListingShell.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import UserTable from '$lib/components/UserTable.svelte';
-	import { asPage, Listing, UrlSpot } from '$lib/listing.svelte';
-	import { freshSearch } from '$lib/page';
-	import { href } from '$lib/project.svelte';
+	import { api, type UserRow } from '#lib/api/client.svelte.js';
+	import { readUserFilters, sortInForce, USER_SORTS, userSearch, type UserFilters } from '#lib/api/users.js';
+	import Button from '#lib/components/Button.svelte';
+	import ListingCount from '#lib/components/ListingCount.svelte';
+	import ListingShell from '#lib/components/ListingShell.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import UserTable from '#lib/components/UserTable.svelte';
+	import { asPage, Listing, UrlSpot } from '#lib/listing.svelte.js';
+	import { freshSearch } from '#lib/page.js';
+	import { href } from '#lib/project.svelte.js';
 
 	// Users over `GET /api/v1/users` (spec 023 #8). The listing answers from
 	// the rollup alone, so there is no live mode and nothing to tick: it
@@ -38,7 +38,7 @@
 
 	/** A filter change starts at the first page, carrying the page size. */
 	function navigate(next: UserFilters) {
-		goto(href('/users', freshSearch(userSearch(next), page.url.searchParams)), { keepFocus: true });
+		goto(href('/users', freshSearch(userSearch(next), page.url.searchParams)), { reset: false });
 	}
 
 	/** Commits the prefix on blur or Enter, never on every keystroke. */

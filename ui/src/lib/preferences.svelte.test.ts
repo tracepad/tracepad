@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client.svelte';
+import { ApiError } from '#lib/api/client.svelte.js';
 import { auth } from './auth.svelte';
 import { dashboard, setDashboard } from './preferences.svelte';
 
@@ -9,7 +9,7 @@ import { dashboard, setDashboard } from './preferences.svelte';
 
 const patchMe = vi.fn();
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class ApiError extends Error {
 		constructor(_status: number, message: string) {
 			super(message);

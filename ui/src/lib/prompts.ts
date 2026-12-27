@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 // The pure part of the Prompts screens (spec 021): the Save gate, the chip
 // order, the diff painter and the two conversions between a stored body and
 // the form that edits it. Here rather than in the components, for the reason
@@ -311,7 +313,7 @@ function classify(text: string): DiffLine {
 /**
  * The prompt page's own two query keys, rewritten (Application contract). The
  * listing's keys — `limit`, `cursor`, `direction` — are somebody else's and are
- * carried through untouched, the way `$lib/page` and `$lib/peek` share a URL.
+ * carried through untouched, the way `#lib/page` and `#lib/peek` share a URL.
  *
  * `version` is three-valued on purpose: a number sets it, `null` removes it,
  * and leaving it out keeps whatever the URL already says. Opening and re-aiming
@@ -323,10 +325,10 @@ function classify(text: string): DiffLine {
  * PR #40).
  */
 export function promptSearch(
-	current: URLSearchParams,
+	current: ReadonlyURLSearchParams,
 	next: { version?: number | null; diff?: string | null } = {}
 ): string {
-	const params = new URLSearchParams(current);
+	const params = new URLSearchParams([...current]);
 	params.delete('diff');
 	if (next.version !== undefined) {
 		params.delete('version');

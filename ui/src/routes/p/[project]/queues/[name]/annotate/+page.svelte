@@ -14,15 +14,15 @@
 		type ScoreConfig,
 		type ScoreInput,
 		type Trace
-	} from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import DeskForm from '$lib/components/queues/DeskForm.svelte';
-	import TraceDetail from '$lib/components/TraceDetail.svelte';
-	import { count } from '$lib/format';
-	import { auth } from '$lib/auth.svelte';
-	import { href } from '$lib/project.svelte';
-	import { progress } from '$lib/queues';
-	import { Scores } from '$lib/scores.svelte';
+	} from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import DeskForm from '#lib/components/queues/DeskForm.svelte';
+	import TraceDetail from '#lib/components/TraceDetail.svelte';
+	import { count } from '#lib/format.js';
+	import { auth } from '#lib/auth.svelte.js';
+	import { href } from '#lib/project.svelte.js';
+	import { progress } from '#lib/queues.js';
+	import { Scores } from '#lib/scores.svelte.js';
 
 	// The desk (spec 024 #12): read, judge, next, with nothing to navigate. The
 	// trace on the left is the same `TraceDetail` every other screen shows, and
@@ -105,9 +105,8 @@
 		// shallow replace leaves where it was, so the panel stayed on the
 		// trace's first span however right the address bar looked.
 		await goto(href(`/queues/${encodeURIComponent(name)}/annotate`, query), {
-			replaceState: true,
-			keepFocus: true,
-			noScroll: true
+			replace: true,
+			reset: false
 		});
 	}
 

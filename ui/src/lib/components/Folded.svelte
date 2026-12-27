@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { folded } from '$lib/phone';
+	import { folded } from '#lib/phone.js';
 
 	// One folded line of a narrow listing's row (spec 006 #18, #22). It wraps
 	// rather than truncates — a value cut to an ellipsis is as hidden as one

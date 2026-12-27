@@ -1,14 +1,14 @@
 import { render, screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { MediaRef } from '$lib/media';
+import type { MediaRef } from '#lib/media.js';
 import MediaStrip from './MediaStrip.svelte';
 
 // The panel's media (spec 041 #10): a thumbnail for an image, a chip that
 // downloads anything else, and a muted chip where the project kept no bytes.
 
 const media = vi.fn();
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	api: { media: (...args: unknown[]) => media(...args) }
 }));
 

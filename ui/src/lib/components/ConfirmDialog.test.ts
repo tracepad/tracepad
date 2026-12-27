@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client.svelte';
+import { ApiError } from '#lib/api/client.svelte.js';
 import ConfirmDialog from './ConfirmDialog.svelte';
 
 // The dialog behind the cheap deletions (spec 016 #6). Two things are the

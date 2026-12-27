@@ -1,4 +1,4 @@
-import type { Key } from '$lib/api/client.svelte';
+import type { Key } from '#lib/api/client.svelte.js';
 
 // What the Keys card says about who minted a key (spec 045 #8, #14). The
 // server computes the minter's standing when the listing is read; this only

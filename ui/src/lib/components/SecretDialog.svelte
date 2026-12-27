@@ -3,7 +3,7 @@
 	import X from '@lucide/svelte/icons/x';
 	import { Dialog } from 'bits-ui';
 	import { page } from '$app/state';
-	import type { NewKey } from '$lib/api/client.svelte';
+	import type { NewKey } from '#lib/api/client.svelte.js';
 	import Button from './Button.svelte';
 	import CopyButton from './CopyButton.svelte';
 

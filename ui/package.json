@@ -17,8 +17,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@sveltejs/adapter-static": "^3.0.11",
-    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
@@ -54,8 +54,9 @@
     "openapi-typescript": {
       "typescript": "$typescript"
     },
-    "@sveltejs/kit": {
-      "cookie": "^0.7.2"
-    }
+    "runed": "0.38.0"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
   }
 }

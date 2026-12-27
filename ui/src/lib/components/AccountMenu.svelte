@@ -4,9 +4,9 @@
 	import UserRound from '@lucide/svelte/icons/user-round';
 	import { DropdownMenu } from 'bits-ui';
 	import { goto } from '$app/navigation';
-	import { auth, LOGIN_ROUTE } from '$lib/auth.svelte';
-	import { project } from '$lib/project.svelte';
-	import { end } from '$lib/session';
+	import { auth, LOGIN_ROUTE } from '#lib/auth.svelte.js';
+	import { project } from '#lib/project.svelte.js';
+	import { end } from '#lib/session.js';
 
 	// Who is signed in, at the foot of the column and at the end of a phone's
 	// bar on top (spec 028 #14, spec 006 #20). The caption is the role in the
@@ -23,7 +23,7 @@
 
 	async function signOut() {
 		await end();
-		await goto(LOGIN_ROUTE, { replaceState: true });
+		await goto(LOGIN_ROUTE, { replace: true });
 	}
 
 	const item =

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
-	import { said } from '$lib/accounts';
-	import { api, type Project } from '$lib/api/client.svelte';
-	import { href, project } from '$lib/project.svelte';
-	import EraseCard from '$lib/components/settings/EraseCard.svelte';
-	import KeysCard from '$lib/components/settings/KeysCard.svelte';
-	import ProjectCard from '$lib/components/settings/ProjectCard.svelte';
-	import RetentionCard from '$lib/components/settings/RetentionCard.svelte';
-	import { refresh } from '$lib/session';
+	import { said } from '#lib/accounts.js';
+	import { api, type Project } from '#lib/api/client.svelte.js';
+	import { href, project } from '#lib/project.svelte.js';
+	import EraseCard from '#lib/components/settings/EraseCard.svelte';
+	import KeysCard from '#lib/components/settings/KeysCard.svelte';
+	import ProjectCard from '#lib/components/settings/ProjectCard.svelte';
+	import RetentionCard from '#lib/components/settings/RetentionCard.svelte';
+	import { refresh } from '#lib/session.js';
 
 	// The project on screen, as its members may change it (spec 028 #14). Every
 	// card is here for every role: a viewer sees what the project is set to and

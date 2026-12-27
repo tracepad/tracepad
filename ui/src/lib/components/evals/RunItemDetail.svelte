@@ -1,8 +1,8 @@
 <script lang="ts">
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { ApiError, api, type RunAttempt, type RunItem } from '$lib/api/client.svelte';
-	import { scoreText, short } from '$lib/evals';
-	import { ABSENT, cost, duration, timestamp } from '$lib/format';
+	import { ApiError, api, type RunAttempt, type RunItem } from '#lib/api/client.svelte.js';
+	import { scoreText, short } from '#lib/evals.js';
+	import { ABSENT, cost, duration, timestamp } from '#lib/format.js';
 	import Payload, { isTruncated } from '../Payload.svelte';
 
 	// One case of a run: what was expected, and every attempt the run made at

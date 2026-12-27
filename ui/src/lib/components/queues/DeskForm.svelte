@@ -2,11 +2,11 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import { untrack } from 'svelte';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import type { AnnotationItem, Score, ScoreConfig } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import ScoreControl from '$lib/components/scores/ScoreControl.svelte';
-	import { changed, deskBody, deskFields, unfilled, type DeskField } from '$lib/queues';
-	import { typeOf } from '$lib/scores';
+	import type { AnnotationItem, Score, ScoreConfig } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import ScoreControl from '#lib/components/scores/ScoreControl.svelte';
+	import { changed, deskBody, deskFields, unfilled, type DeskField } from '#lib/queues.js';
+	import { typeOf } from '#lib/scores.js';
 
 	// The right-hand half of the desk (spec 024 #12): one control per score the
 	// queue asks for, in the queue's order, prefilled from what is already on

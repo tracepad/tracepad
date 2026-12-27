@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 // The run listing's own logic (spec 016 #2): which filters `GET /api/v1/runs`
 // accepts and how they travel in the URL. Pure, like the trace and session
 // halves beside it, and held to `openapi.json` by the same parity test
@@ -19,7 +21,7 @@ export type RunFilters = {
 };
 
 /** Reads the filters out of a URL, so every view is a link. */
-export function readRunFilters(params: URLSearchParams): RunFilters {
+export function readRunFilters(params: ReadonlyURLSearchParams): RunFilters {
 	const filters: RunFilters = {};
 	const dataset = params.get('dataset')?.trim();
 	if (dataset) filters.dataset = dataset;

@@ -3,7 +3,7 @@
 // screen shows — a mean, a verdict, a delta — comes from the server (spec 014
 // #18); what lives here is which rows to draw, and how to say a thing.
 
-import type { ComparedItem, DatasetItemInput, ItemsWritten, Run } from '$lib/api/client.svelte';
+import type { ComparedItem, DatasetItemInput, ItemsWritten, Run } from '#lib/api/client.svelte.js';
 
 /**
  * Whether two ticked runs can be compared, and if not, why (spec 016 #11).

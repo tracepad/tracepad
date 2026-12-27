@@ -5,22 +5,22 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api, type ComparedItem, type RunComparison } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import CompareItemDetail from '$lib/components/evals/CompareItemDetail.svelte';
-	import Folded from '$lib/components/Folded.svelte';
-	import StatusChip from '$lib/components/evals/StatusChip.svelte';
-	import VerdictChip from '$lib/components/evals/VerdictChip.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PaginationBar from '$lib/components/PaginationBar.svelte';
-	import PeekPanel from '$lib/components/PeekPanel.svelte';
-	import { changedOnly, compareHref, deltaText, scoreText, scoreType, short, trim } from '$lib/evals';
-	import { Fold } from '$lib/fold.svelte';
-	import { ABSENT, cost, count, duration } from '$lib/format';
-	import { asPage, Listing, UrlSpot, Walk } from '$lib/listing.svelte';
-	import { freshSearch } from '$lib/page';
-	import { peekSearch, readPeek } from '$lib/peek';
-	import { href } from '$lib/project.svelte';
+	import { api, type ComparedItem, type RunComparison } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import CompareItemDetail from '#lib/components/evals/CompareItemDetail.svelte';
+	import Folded from '#lib/components/Folded.svelte';
+	import StatusChip from '#lib/components/evals/StatusChip.svelte';
+	import VerdictChip from '#lib/components/evals/VerdictChip.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PaginationBar from '#lib/components/PaginationBar.svelte';
+	import PeekPanel from '#lib/components/PeekPanel.svelte';
+	import { changedOnly, compareHref, deltaText, scoreText, scoreType, short, trim } from '#lib/evals.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { ABSENT, cost, count, duration } from '#lib/format.js';
+	import { asPage, Listing, UrlSpot, Walk } from '#lib/listing.svelte.js';
+	import { freshSearch } from '#lib/page.js';
+	import { peekSearch, readPeek } from '#lib/peek.js';
+	import { href } from '#lib/project.svelte.js';
 
 	// Two runs side by side (spec 016 #10). The page contains no comparison
 	// logic: the header block is the response's — means, deltas, how many
@@ -70,7 +70,7 @@
 
 	function toggle() {
 		goto(`${page.url.pathname}${freshSearch(changed ? '' : '?changed=1', page.url.searchParams)}`, {
-			keepFocus: true
+			reset: false
 		});
 	}
 
@@ -91,9 +91,8 @@
 	function peek(id: string | null) {
 		const search = peekSearch(page.url.searchParams, { peek: id });
 		goto(`${page.url.pathname}${search}`, {
-			replaceState: id === null || peekID !== null,
-			keepFocus: true,
-			noScroll: true
+			replace: id === null || peekID !== null,
+			reset: false
 		});
 	}
 

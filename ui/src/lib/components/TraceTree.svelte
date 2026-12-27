@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { Observation } from '$lib/api/client.svelte';
+	import type { Observation } from '#lib/api/client.svelte.js';
 
 	/** One observation as the tree draws it. */
 	export type TreeRow = {
@@ -59,8 +59,8 @@
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { cost, elapsed, wait } from '$lib/format';
-	import { typeIcon, typeLabel } from '$lib/observations';
+	import { cost, elapsed, wait } from '#lib/format.js';
+	import { typeIcon, typeLabel } from '#lib/observations.js';
 
 	// The observation tree (design §8, hand-written). Keyboard behaviour
 	// follows the ARIA tree pattern: one tab stop, arrows walk it, left and

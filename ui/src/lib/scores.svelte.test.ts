@@ -12,7 +12,7 @@ import { Scores } from './scores.svelte';
 const listScores = vi.fn();
 const listScoreConfigs = vi.fn(async () => ({ configs: [] as { name: string }[] }));
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: {
 		listScores: (...args: unknown[]) => listScores(...(args as [])),

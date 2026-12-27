@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
-import { breakdown } from '$lib/api/stats';
+import { breakdown } from '#lib/api/stats.js';
 import { boxWidth } from '../../tests/box';
 import { tooltipOver } from '../../tests/tooltip';
 import BreakdownTable from './BreakdownTable.svelte';

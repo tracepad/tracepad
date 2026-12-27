@@ -80,7 +80,7 @@ describe('a session that has ended', () => {
 
 		expect(auth.signedIn).toBe(false);
 		expect(goto).toHaveBeenCalledWith('/login?next=%2Ftraces%3Fstatus%3Derror', {
-			replaceState: true
+			replace: true
 		});
 	});
 

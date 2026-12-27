@@ -12,7 +12,7 @@
 import { untrack } from 'svelte';
 import { goto } from '$app/navigation';
 import { page } from '$app/state';
-import { ApiError, type Page } from '$lib/api/client.svelte';
+import { ApiError, type Page } from '#lib/api/client.svelte.js';
 import {
 	DEFAULT_PAGE_SIZE,
 	isFirstPage,
@@ -20,8 +20,8 @@ import {
 	pageSearch,
 	readPage,
 	type PageState
-} from '$lib/page';
-import { anchor, neighbour, settled, walkable, type Ordered, type Rolling } from '$lib/peek';
+} from '#lib/page.js';
+import { anchor, neighbour, settled, walkable, type Ordered, type Rolling } from '#lib/peek.js';
 
 /** Where the page in force lives, and how it moves (#2). */
 export type Spot = {
@@ -36,7 +36,7 @@ export class UrlSpot implements Spot {
 
 	turn(to: Partial<PageState>) {
 		const search = pageSearch(page.url.searchParams, { limit: this.at.limit, ...to });
-		goto(`${page.url.pathname}${search}`, { keepFocus: true, noScroll: true });
+		goto(`${page.url.pathname}${search}`, { reset: false });
 	}
 }
 

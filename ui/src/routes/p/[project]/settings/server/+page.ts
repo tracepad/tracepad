@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { auth } from '$lib/auth.svelte';
-import { under } from '$lib/project.svelte';
+import { auth } from '#lib/auth.svelte.js';
+import { under } from '#lib/project.svelte.js';
 import type { PageLoad } from './$types';
 
 // Owners only (spec 028 #14). The tab is absent for everybody else, and this

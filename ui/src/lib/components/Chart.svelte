@@ -1,10 +1,10 @@
 <script lang="ts">
 	import uPlot from 'uplot';
 	import 'uplot/dist/uPlot.min.css';
-	import { hasData, drawn, lonely, type Line } from '$lib/chart';
-	import BlockIcon from '$lib/components/dashboard/BlockIcon.svelte';
-	import type { IconBlockId } from '$lib/dashboard-icons';
-	import { theme } from '$lib/theme.svelte';
+	import { hasData, drawn, lonely, type Line } from '#lib/chart.js';
+	import BlockIcon from '#lib/components/dashboard/BlockIcon.svelte';
+	import type { IconBlockId } from '#lib/dashboard-icons.js';
+	import { theme } from '#lib/theme.svelte.js';
 
 	// The one chart component (spec 007 #6). uPlot draws the four time series —
 	// it is 40 KB, it is built for exactly this, and it is the only charting

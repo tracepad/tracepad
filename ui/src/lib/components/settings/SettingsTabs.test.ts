@@ -31,13 +31,13 @@ vi.mock('$app/state', () => ({
 		}
 	}
 }));
-vi.mock('$lib/auth.svelte', () => ({
+vi.mock('#lib/auth.svelte.js', () => ({
 	get auth() {
 		return session;
 	}
 }));
-vi.mock('$lib/project.svelte', async () => ({
-	...(await vi.importActual<typeof import('$lib/project.svelte')>('$lib/project.svelte')),
+vi.mock('#lib/project.svelte.js', async () => ({
+	...(await vi.importActual<typeof import('#lib/project.svelte.js')>('#lib/project.svelte.js')),
 	project: { remembered: () => remembered() }
 }));
 
