@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ScoreConfig } from '$lib/api/client.svelte';
+import type { ScoreConfig } from '#lib/api/client.svelte.js';
 import NewQueueDialog from './NewQueueDialog.svelte';
 
 // The New-queue form's gate (spec 024 #10): a name the server would take, and
@@ -28,7 +28,7 @@ const { ApiError, putQueue, getQueue } = vi.hoisted(() => {
 	};
 });
 
-vi.mock('$lib/api/client.svelte', () => ({ ApiError, api: { putQueue, getQueue } }));
+vi.mock('#lib/api/client.svelte.js', () => ({ ApiError, api: { putQueue, getQueue } }));
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 

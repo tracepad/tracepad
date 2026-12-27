@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 // The queue item listing's own logic (spec 024 #11): which filters
 // `GET /api/v1/queues/{name}/items` accepts and how they travel in the URL.
 // Pure, like the trace and run halves beside it, and held to `openapi.json` by
@@ -22,7 +24,7 @@ export type QueueItemFilters = {
 };
 
 /** Reads the filters out of a URL, so every view of a queue is a link. */
-export function readQueueItemFilters(params: URLSearchParams): QueueItemFilters {
+export function readQueueItemFilters(params: ReadonlyURLSearchParams): QueueItemFilters {
 	const filters: QueueItemFilters = {};
 	const status = params.get('status')?.trim();
 	if (status && (ITEM_STATUSES as readonly string[]).includes(status)) {

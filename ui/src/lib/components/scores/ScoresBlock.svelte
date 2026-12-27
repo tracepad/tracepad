@@ -4,8 +4,8 @@
 	import Plus from '@lucide/svelte/icons/plus';
 	import type { Snippet } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { api, type Score, type ScoreConfig } from '$lib/api/client.svelte';
-	import { relative, timestampPrecise } from '$lib/format';
+	import { api, type Score, type ScoreConfig } from '#lib/api/client.svelte.js';
+	import { relative, timestampPrecise } from '#lib/format.js';
 	import {
 		boundsLabel,
 		isCut,
@@ -14,7 +14,7 @@
 		scoreValue,
 		type HeaderScore,
 		type ScoreTarget
-	} from '$lib/scores';
+	} from '#lib/scores.js';
 	import Button from '../Button.svelte';
 	import ConfirmDialog from '../ConfirmDialog.svelte';
 	import ScoreDialog from './ScoreDialog.svelte';

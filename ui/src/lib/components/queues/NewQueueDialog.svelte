@@ -3,9 +3,9 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { Dialog } from 'bits-ui';
 	import { goto } from '$app/navigation';
-	import { ApiError, api, type ScoreConfig } from '$lib/api/client.svelte';
-	import { href } from '$lib/project.svelte';
-	import { queueProblem } from '$lib/queues';
+	import { ApiError, api, type ScoreConfig } from '#lib/api/client.svelte.js';
+	import { href } from '#lib/project.svelte.js';
+	import { queueProblem } from '#lib/queues.js';
 	import Button from '../Button.svelte';
 
 	// A queue is a name and the scores it asks for (spec 024 #1, #10). The

@@ -28,15 +28,15 @@ vi.mock('$app/state', () => ({
 		}
 	}
 }));
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	api: { listProjects: (...args: unknown[]) => listProjects(...args) }
 }));
-vi.mock('$lib/auth.svelte', () => ({
+vi.mock('#lib/auth.svelte.js', () => ({
 	get auth() {
 		return session;
 	}
 }));
-vi.mock('$lib/session', () => ({ refresh: vi.fn() }));
+vi.mock('#lib/session.js', () => ({ refresh: vi.fn() }));
 
 const id = (n: number) => String(n).repeat(32).slice(0, 32);
 const CHECKOUT = { id: id(1), name: 'checkout', role: 'editor' as const };

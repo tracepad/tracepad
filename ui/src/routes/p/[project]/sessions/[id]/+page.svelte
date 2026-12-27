@@ -2,15 +2,15 @@
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { type Session, type Trace, type TraceRow } from '$lib/api/client.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PeekPanel from '$lib/components/PeekPanel.svelte';
-	import SessionDetail from '$lib/components/SessionDetail.svelte';
-	import TraceDetail from '$lib/components/TraceDetail.svelte';
-	import TracePeekMeta from '$lib/components/TracePeekMeta.svelte';
-	import { anchor, neighbour, peekSearch, readPeek } from '$lib/peek';
-	import { href } from '$lib/project.svelte';
+	import { type Session, type Trace, type TraceRow } from '#lib/api/client.svelte.js';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PeekPanel from '#lib/components/PeekPanel.svelte';
+	import SessionDetail from '#lib/components/SessionDetail.svelte';
+	import TraceDetail from '#lib/components/TraceDetail.svelte';
+	import TracePeekMeta from '#lib/components/TracePeekMeta.svelte';
+	import { anchor, neighbour, peekSearch, readPeek } from '#lib/peek.js';
+	import { href } from '#lib/project.svelte.js';
 
 	// The full page of one session: the shell's header over the same body the
 	// peek panel shows (spec 008 #8). Its trace table is a listing like any
@@ -49,9 +49,8 @@
 	function peek(traceID: string | null) {
 		const search = peekSearch(page.url.searchParams, { peek: traceID });
 		goto(`${page.url.pathname}${search}`, {
-			replaceState: traceID === null || peekID !== null,
-			keepFocus: true,
-			noScroll: true
+			replace: traceID === null || peekID !== null,
+			reset: false
 		});
 	}
 </script>

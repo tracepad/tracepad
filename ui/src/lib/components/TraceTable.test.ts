@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TraceRow } from '$lib/api/client.svelte';
+import type { TraceRow } from '#lib/api/client.svelte.js';
 import TraceTable from './TraceTable.svelte';
 import { boxWidth } from '../../tests/box';
 import { tooltipOver } from '../../tests/tooltip';
@@ -12,7 +12,7 @@ import { tooltipOver } from '../../tests/tooltip';
 // document at a time, so nothing is there twice for a search or a screen
 // reader to find.
 
-vi.mock('$lib/project.svelte', () => ({ href: (path: string) => path }));
+vi.mock('#lib/project.svelte.js', () => ({ href: (path: string) => path }));
 
 let narrow = false;
 beforeEach(() => {

@@ -2,10 +2,10 @@
 	import { Tabs } from 'bits-ui';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { auth } from '$lib/auth.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { project, under } from '$lib/project.svelte';
-	import { within } from '$lib/paths';
+	import { auth } from '#lib/auth.svelte.js';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { project, under } from '#lib/project.svelte.js';
+	import { within } from '#lib/paths.js';
 
 	// Settings was one screen while one credential unlocked all of it. Three
 	// tabs are three audiences (spec 028 #14): this project, this account, and

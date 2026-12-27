@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { page } from '$app/state';
-	import { auth } from '$lib/auth.svelte';
-	import { switcher } from '$lib/project.svelte';
+	import { auth } from '#lib/auth.svelte.js';
+	import { switcher } from '#lib/project.svelte.js';
 
 	// The screen behind an id the account cannot reach (spec 029 #4): unknown,
 	// malformed, or a membership taken away under an open tab. One sentence,

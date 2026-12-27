@@ -30,7 +30,7 @@ const PROJECTS = [
 	}
 ];
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: { listAllProjects: vi.fn(async () => ({ projects: PROJECTS })) }
 }));

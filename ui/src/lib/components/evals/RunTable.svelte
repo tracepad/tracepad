@@ -1,10 +1,10 @@
 <script lang="ts">
 	import GitCompareArrows from '@lucide/svelte/icons/git-compare-arrows';
-	import type { Run } from '$lib/api/client.svelte';
-	import { compareChoice, compareHref, short } from '$lib/evals';
-	import { Fold } from '$lib/fold.svelte';
-	import { ABSENT, timestamp } from '$lib/format';
-	import { href } from '$lib/project.svelte';
+	import type { Run } from '#lib/api/client.svelte.js';
+	import { compareChoice, compareHref, short } from '#lib/evals.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { ABSENT, timestamp } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
 	import Button from '../Button.svelte';
 	import Folded from '../Folded.svelte';
 	import StatusChip from './StatusChip.svelte';

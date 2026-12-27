@@ -2,9 +2,9 @@
 	import FileDown from '@lucide/svelte/icons/file-down';
 	import ImageOff from '@lucide/svelte/icons/image-off';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
-	import { api } from '$lib/api/client.svelte';
-	import { bytes } from '$lib/format';
-	import { fileName, isPicture, type MediaRef } from '$lib/media';
+	import { api } from '#lib/api/client.svelte.js';
+	import { bytes } from '#lib/format.js';
+	import { fileName, isPicture, type MediaRef } from '#lib/media.js';
 
 	// The media a payload references (spec 041 #10): an image as a thumbnail
 	// that opens the full picture, anything else as a chip that downloads it,

@@ -8,8 +8,8 @@ const bootstrap = vi.fn();
 const needsSetup = vi.fn();
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(), replaceState: vi.fn() }));
-vi.mock('$lib/session', () => ({ bootstrap: () => bootstrap(), needsSetup: () => needsSetup() }));
-vi.mock('$lib/theme.svelte', () => ({ theme: { restore: vi.fn() } }));
+vi.mock('#lib/session.js', () => ({ bootstrap: () => bootstrap(), needsSetup: () => needsSetup() }));
+vi.mock('#lib/theme.svelte.js', () => ({ theme: { restore: vi.fn() } }));
 
 /**
  * A guard that has not run yet, over a session that says what the arguments
@@ -22,7 +22,7 @@ async function guard(signedIn: boolean, setupRequired: boolean) {
 	// The server goes on saying whatever it said at boot unless a test moves
 	// it, which is what the "an owner appeared" case does.
 	needsSetup.mockResolvedValue(setupRequired);
-	const { auth } = await import('$lib/auth.svelte');
+	const { auth } = await import('#lib/auth.svelte.js');
 	if (signedIn) {
 		auth.adopt({
 			account: { id: 'acc1', email: 'her@example.com', name: '', owner: false, preferences: {} },

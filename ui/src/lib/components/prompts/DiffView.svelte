@@ -1,8 +1,8 @@
 <script lang="ts">
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { ApiError, api } from '$lib/api/client.svelte';
-	import { paintDiff, type DiffLine } from '$lib/prompts';
+	import { ApiError, api } from '#lib/api/client.svelte.js';
+	import { paintDiff, type DiffLine } from '#lib/prompts.js';
 
 	// The diff between two versions (spec 021 #3). The server computes it —
 	// spec 003 put it there so that every client shows the same one — and this

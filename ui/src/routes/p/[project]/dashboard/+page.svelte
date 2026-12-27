@@ -22,8 +22,8 @@
 		type ScoreSeries,
 		type Stats,
 		type TraceRow
-	} from '$lib/api/client.svelte';
-	import { busiest } from '$lib/api/quality';
+	} from '#lib/api/client.svelte.js';
+	import { busiest } from '#lib/api/quality.js';
 	import {
 		DEFAULT_PRESET,
 		TIMELINES,
@@ -34,18 +34,18 @@
 		readTimeline,
 		type Range,
 		type Timeline
-	} from '$lib/api/range';
-	import { breakdown, buildSeries, summarize, type StatsBucket } from '$lib/api/stats';
-	import BreakdownTable from '$lib/components/BreakdownTable.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import Chart from '$lib/components/Chart.svelte';
-	import BlockIcon from '$lib/components/dashboard/BlockIcon.svelte';
-	import DashboardBlock from '$lib/components/dashboard/DashboardBlock.svelte';
-	import OnboardingCard from '$lib/components/dashboard/OnboardingCard.svelte';
-	import SummaryTile from '$lib/components/dashboard/SummaryTile.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import QualityCards from '$lib/components/quality/QualityCards.svelte';
-	import RangePicker from '$lib/components/RangePicker.svelte';
+	} from '#lib/api/range.js';
+	import { breakdown, buildSeries, summarize, type StatsBucket } from '#lib/api/stats.js';
+	import BreakdownTable from '#lib/components/BreakdownTable.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Chart from '#lib/components/Chart.svelte';
+	import BlockIcon from '#lib/components/dashboard/BlockIcon.svelte';
+	import DashboardBlock from '#lib/components/dashboard/DashboardBlock.svelte';
+	import OnboardingCard from '#lib/components/dashboard/OnboardingCard.svelte';
+	import SummaryTile from '#lib/components/dashboard/SummaryTile.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import QualityCards from '#lib/components/quality/QualityCards.svelte';
+	import RangePicker from '#lib/components/RangePicker.svelte';
 	import {
 		BLOCKS,
 		CHARTS,
@@ -54,12 +54,12 @@
 		reordered,
 		type Arrangement,
 		type BlockId
-	} from '$lib/dashboard';
-	import { axisDuration, cost, count, relative, timestamp } from '$lib/format';
-	import { dashboard, setDashboard } from '$lib/preferences.svelte';
-	import { STILL } from '$lib/phone';
-	import { href, project } from '$lib/project.svelte';
-	import { rememberedRange, rememberRange } from '$lib/range.svelte';
+	} from '#lib/dashboard.js';
+	import { axisDuration, cost, count, relative, timestamp } from '#lib/format.js';
+	import { dashboard, setDashboard } from '#lib/preferences.svelte.js';
+	import { STILL } from '#lib/phone.js';
+	import { href, project } from '#lib/project.svelte.js';
+	import { rememberedRange, rememberRange } from '#lib/range.svelte.js';
 
 	// The project's front page (spec 034): the Stats screen with a summary
 	// row above its charts, the quality cards below them, the moment the last
@@ -129,7 +129,7 @@
 		if (!range.from && !range.to) {
 			const now = new Date();
 			goto(search({ ...(rememberedRange(now) ?? presetRange(DEFAULT_PRESET, now)) }), {
-				replaceState: true
+				replace: true
 			});
 			return;
 		}
@@ -250,7 +250,7 @@
 	}
 
 	function navigate(next: Parameters<typeof search>[0]) {
-		goto(search(next), { keepFocus: true });
+		goto(search(next), { reset: false });
 	}
 
 	// A window change leaves an explicitly chosen bucket alone: somebody who

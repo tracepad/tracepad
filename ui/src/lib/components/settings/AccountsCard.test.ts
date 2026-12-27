@@ -25,7 +25,7 @@ const ACCOUNTS = [
 	}
 ];
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: {
 		listAccounts: vi.fn(async () => ({ accounts: ACCOUNTS })),

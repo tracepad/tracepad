@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { BreakdownRow } from '$lib/api/stats';
-	import type { IconBlockId } from '$lib/dashboard-icons';
-	import { Fold } from '$lib/fold.svelte';
-	import { cost, count, counted } from '$lib/format';
+	import type { BreakdownRow } from '#lib/api/stats.js';
+	import type { IconBlockId } from '#lib/dashboard-icons.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { cost, count, counted } from '#lib/format.js';
 	import BlockIcon from './dashboard/BlockIcon.svelte';
 	import Folded from './Folded.svelte';
 

@@ -19,7 +19,7 @@ vi.mock('$app/state', () => ({
 		params: { project: 'a'.repeat(32) }
 	}
 }));
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: {
 		listDatasets: async () => ({ datasets: [{ name: 'golden' }], next_cursor: null }),

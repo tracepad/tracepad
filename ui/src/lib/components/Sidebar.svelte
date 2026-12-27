@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
-	import { switcher } from '$lib/project.svelte';
-	import { SECTIONS } from '$lib/sections';
+	import { api } from '#lib/api/client.svelte.js';
+	import { switcher } from '#lib/project.svelte.js';
+	import { SECTIONS } from '#lib/sections.js';
 	import AccountMenu from './AccountMenu.svelte';
 	import BrandMark from './BrandMark.svelte';
 	import NavList from './NavList.svelte';

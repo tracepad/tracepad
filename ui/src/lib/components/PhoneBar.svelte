@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { switcher } from '$lib/project.svelte';
+	import { switcher } from '#lib/project.svelte.js';
 	import AccountMenu from './AccountMenu.svelte';
 	import BrandMark from './BrandMark.svelte';
 	import ProjectSwitcher from './ProjectSwitcher.svelte';

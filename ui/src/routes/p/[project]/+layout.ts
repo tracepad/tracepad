@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { auth } from '$lib/auth.svelte';
-import { project } from '$lib/project.svelte';
+import { auth } from '#lib/auth.svelte.js';
+import { project } from '#lib/project.svelte.js';
 import type { LayoutLoad } from './$types';
 
 // Everything inside the shell is under here (spec 029 #1). Opening a screen

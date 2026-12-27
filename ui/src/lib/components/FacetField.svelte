@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import type { FacetValue } from '$lib/api/client.svelte';
-	import { FILTER_BOX_FROM, facetOptions, narrowFacet } from '$lib/api/facets';
+	import type { FacetValue } from '#lib/api/client.svelte.js';
+	import { FILTER_BOX_FROM, facetOptions, narrowFacet } from '#lib/api/facets.js';
 
 	// One many-valued filter as a checkbox list (spec 027 #6): the values the
 	// range holds, each with its count, and whatever the URL already carries.

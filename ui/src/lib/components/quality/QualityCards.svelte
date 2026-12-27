@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import type { ScoreConfig, ScoreSeries } from '$lib/api/client.svelte';
-	import { axisRange, buildScoreSeries, figure, qualitySearch } from '$lib/api/quality';
-	import type { Bucket } from '$lib/api/range';
-	import Chart from '$lib/components/Chart.svelte';
-	import { count } from '$lib/format';
-	import { href } from '$lib/project.svelte';
+	import type { ScoreConfig, ScoreSeries } from '#lib/api/client.svelte.js';
+	import { axisRange, buildScoreSeries, figure, qualitySearch } from '#lib/api/quality.js';
+	import type { Bucket } from '#lib/api/range.js';
+	import Chart from '#lib/components/Chart.svelte';
+	import { count } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
 
 	// The Quality overview's cards (spec 025 #10), one component so the
 	// dashboard draws the same card (spec 034 #5): the mean or the rate as a

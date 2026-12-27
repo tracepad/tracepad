@@ -1,11 +1,11 @@
 <script lang="ts">
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import Plus from '@lucide/svelte/icons/plus';
-	import { said } from '$lib/accounts';
-	import { api, type DryRun, type Key, type NewKey, type Project } from '$lib/api/client.svelte';
-	import { Fold } from '$lib/fold.svelte';
-	import { timeOrNever, timestamp } from '$lib/format';
-	import { MAX_KEY_NAME, minter, outlived, SCOPES, type Scope, tooLong } from '$lib/keys';
+	import { said } from '#lib/accounts.js';
+	import { api, type DryRun, type Key, type NewKey, type Project } from '#lib/api/client.svelte.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { timeOrNever, timestamp } from '#lib/format.js';
+	import { MAX_KEY_NAME, minter, outlived, SCOPES, type Scope, tooLong } from '#lib/keys.js';
 	import Button from '../Button.svelte';
 	import ConfirmCard from '../ConfirmCard.svelte';
 	import Folded from '../Folded.svelte';

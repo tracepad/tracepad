@@ -9,10 +9,10 @@
 		type ObservationIO,
 		type Score,
 		type ScoreConfig
-	} from '$lib/api/client.svelte';
-	import { ABSENT, elapsed, timestampPrecise, wait } from '$lib/format';
+	} from '#lib/api/client.svelte.js';
+	import { ABSENT, elapsed, timestampPrecise, wait } from '#lib/format.js';
 	import CopyButton from './CopyButton.svelte';
-	import { href, project } from '$lib/project.svelte';
+	import { href, project } from '#lib/project.svelte.js';
 	import AddToQueue from './queues/AddToQueue.svelte';
 	import Payload from './Payload.svelte';
 	import ScoresBlock from './scores/ScoresBlock.svelte';

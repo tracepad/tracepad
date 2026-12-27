@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { modified } from '$lib/peek';
-	import { href } from '$lib/project.svelte';
-	import { active, isGroup, type Group, type Item } from '$lib/sections';
+	import { modified } from '#lib/peek.js';
+	import { href } from '#lib/project.svelte.js';
+	import { active, isGroup, type Group, type Item } from '#lib/sections.js';
 
 	// The sections as a list of links, a group's label a heading over its
 	// children and the screen on show lit: the desktop column's list, and the

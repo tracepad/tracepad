@@ -12,7 +12,7 @@
 		type ScoreConfig,
 		type ScoreSeries,
 		type ScoreTrends
-	} from '$lib/api/client.svelte';
+	} from '#lib/api/client.svelte.js';
 	import {
 		axisRange,
 		breakdownRows,
@@ -21,17 +21,17 @@
 		orderSeries,
 		QUALITY_BREAKDOWNS,
 		qualitySearch
-	} from '$lib/api/quality';
-	import { presetRange, readBucket, readRange, type Range } from '$lib/api/range';
-	import Button from '$lib/components/Button.svelte';
-	import Chart from '$lib/components/Chart.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import RangePicker from '$lib/components/RangePicker.svelte';
-	import QualityCards from '$lib/components/quality/QualityCards.svelte';
-	import ScoreBreakdown from '$lib/components/quality/ScoreBreakdown.svelte';
-	import { count } from '$lib/format';
-	import { href } from '$lib/project.svelte';
-	import { rememberedRange, rememberRange } from '$lib/range.svelte';
+	} from '#lib/api/quality.js';
+	import { presetRange, readBucket, readRange, type Range } from '#lib/api/range.js';
+	import Button from '#lib/components/Button.svelte';
+	import Chart from '#lib/components/Chart.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import RangePicker from '#lib/components/RangePicker.svelte';
+	import QualityCards from '#lib/components/quality/QualityCards.svelte';
+	import ScoreBreakdown from '#lib/components/quality/ScoreBreakdown.svelte';
+	import { count } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
+	import { rememberedRange, rememberRange } from '#lib/range.svelte.js';
 
 	// Quality (spec 025 #9–#12): what the evals and the reviewers have been
 	// saying, over the same window the Stats screen answers for.
@@ -161,7 +161,7 @@
 		href(qualitySearch(page.url.searchParams, next));
 
 	function navigate(next: Parameters<typeof qualitySearch>[1]) {
-		goto(at(next), { keepFocus: true, noScroll: true });
+		goto(at(next), { reset: false });
 	}
 
 	function setRange(picked: Range) {

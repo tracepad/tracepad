@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ScoreBreakdownRow } from '$lib/api/quality';
-	import { count } from '$lib/format';
+	import type { ScoreBreakdownRow } from '#lib/api/quality.js';
+	import { count } from '#lib/format.js';
 
 	// The categorical half of the Quality detail view (spec 025 #11): a table
 	// with the same proportion bar `BreakdownTable` draws, over the two columns

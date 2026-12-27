@@ -1,12 +1,12 @@
 <script lang="ts">
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import { untrack } from 'svelte';
-	import { passwordProblem, said } from '$lib/accounts';
-	import { api } from '$lib/api/client.svelte';
-	import { auth } from '$lib/auth.svelte';
+	import { passwordProblem, said } from '#lib/accounts.js';
+	import { api } from '#lib/api/client.svelte.js';
+	import { auth } from '#lib/auth.svelte.js';
 	import Button from '../Button.svelte';
 	import Card from './Card.svelte';
-	import { refresh } from '$lib/session';
+	import { refresh } from '#lib/session.js';
 
 	// What everybody can change about themselves (spec 028 #14): what to call
 	// them, and the password they sign in with. The email is shown and not

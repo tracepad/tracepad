@@ -5,31 +5,31 @@
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api, type Trace, type TraceRow } from '$lib/api/client.svelte';
-	import { count } from '$lib/format';
-	import { filterCount, filterSearch, readFilters, type TraceFilters } from '$lib/api/traces';
-	import Button from '$lib/components/Button.svelte';
-	import FilterBar from '$lib/components/FilterBar.svelte';
-	import ListingCount from '$lib/components/ListingCount.svelte';
-	import ListingShell from '$lib/components/ListingShell.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PeekPanel from '$lib/components/PeekPanel.svelte';
-	import AddToQueue from '$lib/components/queues/AddToQueue.svelte';
-	import DeleteTracesDialog from '$lib/components/traces/DeleteTracesDialog.svelte';
-	import TraceDetail from '$lib/components/TraceDetail.svelte';
-	import TracePeekMeta from '$lib/components/TracePeekMeta.svelte';
-	import TraceTable from '$lib/components/TraceTable.svelte';
-	import { asPage, Listing, UrlSpot, Walk } from '$lib/listing.svelte';
-	import { freshSearch } from '$lib/page';
-	import { peekSearch, readPeek } from '$lib/peek';
-	import { href, project } from '$lib/project.svelte';
-	import { queueable } from '$lib/queues';
+	import { api, type Trace, type TraceRow } from '#lib/api/client.svelte.js';
+	import { count } from '#lib/format.js';
+	import { filterCount, filterSearch, readFilters, type TraceFilters } from '#lib/api/traces.js';
+	import Button from '#lib/components/Button.svelte';
+	import FilterBar from '#lib/components/FilterBar.svelte';
+	import ListingCount from '#lib/components/ListingCount.svelte';
+	import ListingShell from '#lib/components/ListingShell.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PeekPanel from '#lib/components/PeekPanel.svelte';
+	import AddToQueue from '#lib/components/queues/AddToQueue.svelte';
+	import DeleteTracesDialog from '#lib/components/traces/DeleteTracesDialog.svelte';
+	import TraceDetail from '#lib/components/TraceDetail.svelte';
+	import TracePeekMeta from '#lib/components/TracePeekMeta.svelte';
+	import TraceTable from '#lib/components/TraceTable.svelte';
+	import { asPage, Listing, UrlSpot, Walk } from '#lib/listing.svelte.js';
+	import { freshSearch } from '#lib/page.js';
+	import { peekSearch, readPeek } from '#lib/peek.js';
+	import { href, project } from '#lib/project.svelte.js';
+	import { queueable } from '#lib/queues.js';
 
 	const POLL_MS = 5000;
 
 	// Filters, live mode and the page all live in the URL, so what somebody is
 	// looking at is a link they can send (Application contract). The listing
-	// itself — rows, cursors, count, aborts — is `$lib/listing` (spec 010).
+	// itself — rows, cursors, count, aborts — is `#lib/listing` (spec 010).
 	const filters = $derived(readFilters(page.url.searchParams));
 	const live = $derived(page.url.searchParams.get('live') === '1');
 	const filtering = $derived(filterCount(filters) > 0);
@@ -60,7 +60,7 @@
 	function navigate(next: TraceFilters, nextLive = live) {
 		const extra: Record<string, string> = nextLive ? { live: '1' } : {};
 		goto(href('/traces', freshSearch(filterSearch(next), page.url.searchParams, extra)), {
-			keepFocus: true
+			reset: false
 		});
 	}
 
@@ -86,9 +86,8 @@
 	function peek(id: string | null, observationID: string | null = null) {
 		const search = peekSearch(page.url.searchParams, { peek: id, obs: observationID });
 		goto(`${page.url.pathname}${search}`, {
-			replaceState: id === null || peekID !== null,
-			keepFocus: true,
-			noScroll: true
+			replace: id === null || peekID !== null,
+			reset: false
 		});
 	}
 

@@ -6,27 +6,27 @@
 	import { Popover } from 'bits-ui';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api, type Session, type SessionRow, type Trace } from '$lib/api/client.svelte';
-	import { facetChip, readList, writeList } from '$lib/api/facets';
-	import { readSessionFilters, sessionSearch, type SessionFilters } from '$lib/api/sessions';
-	import { FacetValues } from '$lib/facets.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import FacetField from '$lib/components/FacetField.svelte';
-	import ListingCount from '$lib/components/ListingCount.svelte';
-	import ListingShell from '$lib/components/ListingShell.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PeekPanel from '$lib/components/PeekPanel.svelte';
-	import RangePicker from '$lib/components/RangePicker.svelte';
-	import { rememberRange } from '$lib/range.svelte';
-	import SessionDetail from '$lib/components/SessionDetail.svelte';
-	import SessionTable from '$lib/components/SessionTable.svelte';
-	import TraceDetail from '$lib/components/TraceDetail.svelte';
-	import TracePeekMeta from '$lib/components/TracePeekMeta.svelte';
-	import { asPage, Listing, UrlSpot, Walk } from '$lib/listing.svelte';
-	import { freshSearch } from '$lib/page';
-	import { peekSearch, readPeek } from '$lib/peek';
-	import { href } from '$lib/project.svelte';
+	import { api, type Session, type SessionRow, type Trace } from '#lib/api/client.svelte.js';
+	import { facetChip, readList, writeList } from '#lib/api/facets.js';
+	import { readSessionFilters, sessionSearch, type SessionFilters } from '#lib/api/sessions.js';
+	import { FacetValues } from '#lib/facets.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import FacetField from '#lib/components/FacetField.svelte';
+	import ListingCount from '#lib/components/ListingCount.svelte';
+	import ListingShell from '#lib/components/ListingShell.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PeekPanel from '#lib/components/PeekPanel.svelte';
+	import RangePicker from '#lib/components/RangePicker.svelte';
+	import { rememberRange } from '#lib/range.svelte.js';
+	import SessionDetail from '#lib/components/SessionDetail.svelte';
+	import SessionTable from '#lib/components/SessionTable.svelte';
+	import TraceDetail from '#lib/components/TraceDetail.svelte';
+	import TracePeekMeta from '#lib/components/TracePeekMeta.svelte';
+	import { asPage, Listing, UrlSpot, Walk } from '#lib/listing.svelte.js';
+	import { freshSearch } from '#lib/page.js';
+	import { peekSearch, readPeek } from '#lib/peek.js';
+	import { href } from '#lib/project.svelte.js';
 
 	// Sessions over `GET /api/v1/sessions`, the endpoint spec 007 added for all
 	// three clients at once. No live mode here (spec 007 #8): a session's totals
@@ -51,7 +51,7 @@
 	/** A filter change starts at the newest page, carrying the page size. */
 	function navigate(next: SessionFilters) {
 		goto(href('/sessions', freshSearch(sessionSearch(next), page.url.searchParams)), {
-			keepFocus: true
+			reset: false
 		});
 	}
 
@@ -83,9 +83,8 @@
 	function move(next: { peek: string | null; trace?: string | null }, deeper: boolean) {
 		const search = peekSearch(page.url.searchParams, next);
 		goto(`${page.url.pathname}${search}`, {
-			replaceState: !deeper,
-			keepFocus: true,
-			noScroll: true
+			replace: !deeper,
+			reset: false
 		});
 	}
 

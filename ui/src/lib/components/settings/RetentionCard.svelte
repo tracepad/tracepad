@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { api, type DryRun, type Project, type RetentionUpdate } from '$lib/api/client.svelte';
+	import { api, type DryRun, type Project, type RetentionUpdate } from '#lib/api/client.svelte.js';
 	import ConfirmCard from '../ConfirmCard.svelte';
 	import Card from './Card.svelte';
 	import ViewerNote from './ViewerNote.svelte';

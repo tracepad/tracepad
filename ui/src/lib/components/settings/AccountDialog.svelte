@@ -2,14 +2,14 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import X from '@lucide/svelte/icons/x';
 	import { Dialog } from 'bits-ui';
-	import { said } from '$lib/accounts';
+	import { said } from '#lib/accounts.js';
 	import {
 		api,
 		type AccountDetail,
 		type Invitation,
 		type MemberRole,
 		type Project
-	} from '$lib/api/client.svelte';
+	} from '#lib/api/client.svelte.js';
 	import Button from '../Button.svelte';
 
 	// Inviting somebody, and editing them afterwards (spec 028 #14). One dialog

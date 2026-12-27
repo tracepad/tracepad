@@ -1,8 +1,8 @@
 import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { auth } from '$lib/auth.svelte';
-import { BLOCKS } from '$lib/dashboard';
+import { auth } from '#lib/auth.svelte.js';
+import { BLOCKS } from '#lib/dashboard.js';
 import Page from './+page.svelte';
 
 // The project's front page (spec 034): the blocks in the account's order,
@@ -39,7 +39,7 @@ vi.mock('$app/state', () => ({
 		}
 	}
 }));
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {
 		constructor(_status: number, message: string) {
 			super(message);
@@ -263,7 +263,7 @@ describe('Customize', () => {
 
 	it('keeps the arrangement on screen and shows the message when the write is refused', async () => {
 		const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
-		const { ApiError } = await import('$lib/api/client.svelte');
+		const { ApiError } = await import('#lib/api/client.svelte.js');
 		patchMe.mockRejectedValueOnce(new ApiError(422, 'preferences: larger than 16 KiB'));
 		render(Page);
 		await settled();

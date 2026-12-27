@@ -1,4 +1,4 @@
-import { ApiError, type AccountDetail, type Membership } from '$lib/api/client.svelte';
+import { ApiError, type AccountDetail, type Membership } from '#lib/api/client.svelte.js';
 
 // The few things about an account that more than one screen needs to say the
 // same way (spec 028): what a password has to be, what the server said when it

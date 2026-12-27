@@ -1,10 +1,10 @@
 <script lang="ts">
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import { api, type Session, type TraceRow } from '$lib/api/client.svelte';
-	import { ABSENT, cost, count, timestamp } from '$lib/format';
-	import { asPage, Listing, StateSpot } from '$lib/listing.svelte';
-	import { Scores } from '$lib/scores.svelte';
+	import { api, type Session, type TraceRow } from '#lib/api/client.svelte.js';
+	import { ABSENT, cost, count, timestamp } from '#lib/format.js';
+	import { asPage, Listing, StateSpot } from '#lib/listing.svelte.js';
+	import { Scores } from '#lib/scores.svelte.js';
 	import ListingShell from './ListingShell.svelte';
 	import ScoresBlock from './scores/ScoresBlock.svelte';
 	import TraceTable from './TraceTable.svelte';

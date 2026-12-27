@@ -20,7 +20,8 @@ async function signIn(page: Page) {
 test('a search narrows the listing and says where it matched', async ({ page }) => {
 	await signIn(page);
 
-	await page.getByLabel('Search prompts, answers and errors').fill('reset my password');
+	const box = page.getByLabel('Search prompts, answers and errors');
+	await box.fill('reset my password');
 	await page.keyboard.press('Enter');
 
 	// The search is in the URL, so it is a link somebody can send.
@@ -33,6 +34,9 @@ test('a search narrows the listing and says where it matched', async ({ page }) 
 	await expect(snippet).toContainText('input');
 	await expect(snippet).toContainText('password');
 	await expect(snippet.locator('mark').first()).toHaveText(/reset|my|password/i);
+
+	// Enter commits the query without moving focus away from the next edit.
+	await expect(box).toBeFocused();
 
 	// And it survives a reload, because the whole listing is in the URL.
 	await page.reload();

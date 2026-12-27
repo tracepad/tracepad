@@ -6,7 +6,7 @@ import { OTHER, formOfScore, isGone, scoreBody, scoreProblem, typeOf, type Score
 // far a queue has got, what the New-queue form refuses, the form the desk
 // builds from the scores a queue asks for, and what *Complete* posts.
 //
-// Pure and tested as a table, for the reason `$lib/scores.ts` is: these are
+// Pure and tested as a table, for the reason `#lib/scores.ts` is: these are
 // the rules a reviewer acts on, and a rule that only exists inside a component
 // can only be tested by drawing one.
 

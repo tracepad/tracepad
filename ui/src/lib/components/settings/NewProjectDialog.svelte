@@ -2,9 +2,9 @@
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { Dialog } from 'bits-ui';
-	import { said } from '$lib/accounts';
-	import { api, type NewKey, type Project } from '$lib/api/client.svelte';
-	import { refresh } from '$lib/session';
+	import { said } from '#lib/accounts.js';
+	import { api, type NewKey, type Project } from '#lib/api/client.svelte.js';
+	import { refresh } from '#lib/session.js';
 	import Button from '../Button.svelte';
 	import SecretDialog from '../SecretDialog.svelte';
 

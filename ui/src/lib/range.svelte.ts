@@ -1,5 +1,5 @@
-import { matchPreset, presetRange, PRESETS, type PresetKey, type Range } from '$lib/api/range';
-import { auth } from '$lib/auth.svelte';
+import { matchPreset, presetRange, PRESETS, type PresetKey, type Range } from '#lib/api/range.js';
+import { auth } from '#lib/auth.svelte.js';
 
 // The time window, remembered in this browser (spec 034 #7). A preset is
 // kept as its key and re-resolved against the clock when applied, so "the

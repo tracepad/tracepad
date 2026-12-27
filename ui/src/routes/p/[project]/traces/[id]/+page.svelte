@@ -1,12 +1,12 @@
 <script lang="ts">
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import { page } from '$app/state';
-	import { type Trace } from '$lib/api/client.svelte';
-	import CopyButton from '$lib/components/CopyButton.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import TraceDetail from '$lib/components/TraceDetail.svelte';
-	import { cost, duration, timestamp } from '$lib/format';
-	import { href } from '$lib/project.svelte';
+	import { type Trace } from '#lib/api/client.svelte.js';
+	import CopyButton from '#lib/components/CopyButton.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import TraceDetail from '#lib/components/TraceDetail.svelte';
+	import { cost, duration, timestamp } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
 
 	// The full page of one trace: the shell's header over the same body the
 	// peek panel shows (spec 008 #8). This is the canonical, shareable form —

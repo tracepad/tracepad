@@ -1,7 +1,7 @@
 import { createRawSnippet } from 'svelte';
 import { render, screen } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
-import type { Listing } from '$lib/listing.svelte';
+import type { Listing } from '#lib/listing.svelte.js';
 import ListingCount from './ListingCount.svelte';
 import ListingShell from './ListingShell.svelte';
 

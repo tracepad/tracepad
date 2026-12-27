@@ -1,5 +1,5 @@
-import { ABSENT, cost, count, duration, fineDuration } from '$lib/format';
-import { billedTokens, tokenClasses, type Tokens } from '$lib/tokens';
+import { ABSENT, cost, count, duration, fineDuration } from '#lib/format.js';
+import { billedTokens, tokenClasses, type Tokens } from '#lib/tokens.js';
 import type { Timeline } from './range';
 
 // Turning `GET /api/v1/stats` into what the Stats screen draws. Pure, because

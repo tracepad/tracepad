@@ -1,7 +1,7 @@
 <script lang="ts" generics="Row">
 	import type { Snippet } from 'svelte';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-	import type { Listing, Total } from '$lib/listing.svelte';
+	import type { Listing, Total } from '#lib/listing.svelte.js';
 	import PaginationBar from './PaginationBar.svelte';
 
 	// What every listing writes out *around* the loader (spec 026 #1): the

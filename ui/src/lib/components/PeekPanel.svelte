@@ -8,7 +8,7 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { cubicOut } from 'svelte/easing';
 	import { fly } from 'svelte/transition';
-	import { STILL } from '$lib/phone';
+	import { STILL } from '#lib/phone.js';
 
 	// The panel a listing opens a row in (spec 008). It is chrome only: a
 	// header of controls over whatever body the caller renders, which is the

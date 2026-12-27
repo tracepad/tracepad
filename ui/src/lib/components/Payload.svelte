@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { Truncation } from '$lib/api/client.svelte';
+	import type { Truncation } from '#lib/api/client.svelte.js';
 
 	/**
 	 * A payload the response could not carry whole (spec 004 #2). The viewer
@@ -21,8 +21,8 @@
 	import Button from './Button.svelte';
 	import JsonView from './json/JsonView.svelte';
 	import MediaStrip from './MediaStrip.svelte';
-	import { ABSENT, bytes } from '$lib/format';
-	import { mediaRefs } from '$lib/media';
+	import { ABSENT, bytes } from '#lib/format.js';
+	import { mediaRefs } from '#lib/media.js';
 
 	let {
 		label,

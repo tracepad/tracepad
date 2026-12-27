@@ -1,6 +1,7 @@
+import type { ReadonlyURL } from '$app/state';
 import { goto } from '$app/navigation';
-import type { Account, Me, Membership } from '$lib/api/client.svelte';
-import { accountName } from '$lib/format';
+import type { Account, Me, Membership } from '#lib/api/client.svelte.js';
+import { accountName } from '#lib/format.js';
 
 // Who is signed in (spec 028 #13). There is no credential in this file any
 // more: the session is an `HttpOnly` cookie the browser holds and no script can
@@ -83,7 +84,7 @@ class Auth {
 		this.clear();
 		const here = window.location.pathname + window.location.search;
 		if (window.location.pathname === LOGIN_ROUTE) return;
-		goto(`${LOGIN_ROUTE}?next=${encodeURIComponent(here)}`, { replaceState: true });
+		goto(`${LOGIN_ROUTE}?next=${encodeURIComponent(here)}`, { replace: true });
 	}
 
 	/**
@@ -128,7 +129,7 @@ class Auth {
  * cross-origin `goto` — but that refusal would land as a failed sign-in on a
  * reader who is in fact signed in.
  */
-export function returnTo(url: URL, fallback = '/dashboard'): string {
+export function returnTo(url: ReadonlyURL, fallback = '/dashboard'): string {
 	const asked = url.searchParams.get('next');
 	if (!asked) return fallback;
 	try {

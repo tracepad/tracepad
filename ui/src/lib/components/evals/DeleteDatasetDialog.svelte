@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
 	import { goto } from '$app/navigation';
-	import { api, type DryRun } from '$lib/api/client.svelte';
-	import { count } from '$lib/format';
-	import { href } from '$lib/project.svelte';
+	import { api, type DryRun } from '#lib/api/client.svelte.js';
+	import { count } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
 	import ConfirmCard from '../ConfirmCard.svelte';
 
 	// Deleting a dataset is the one act here with a blast radius (spec 016 #6):

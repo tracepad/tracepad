@@ -40,7 +40,7 @@ const { deleteTraces, calls, rounds } = vi.hoisted(() => {
 	};
 });
 
-vi.mock('$lib/api/client.svelte', () => ({ ApiError: class extends Error {}, api: { deleteTraces } }));
+vi.mock('#lib/api/client.svelte.js', () => ({ ApiError: class extends Error {}, api: { deleteTraces } }));
 
 function dialog(filters: Record<string, unknown>, matched = '1,000+ traces') {
 	const ondeleted = vi.fn();

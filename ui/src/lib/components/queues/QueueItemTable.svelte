@@ -1,13 +1,13 @@
 <script lang="ts">
 	import ListX from '@lucide/svelte/icons/list-x';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-	import type { AnnotationItem } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import { timestamp } from '$lib/format';
-	import { finisher } from '$lib/queues';
-	import { modified, selecting } from '$lib/peek';
-	import { Fold } from '$lib/fold.svelte';
-	import { project } from '$lib/project.svelte';
+	import type { AnnotationItem } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import { timestamp } from '#lib/format.js';
+	import { finisher } from '#lib/queues.js';
+	import { modified, selecting } from '#lib/peek.js';
+	import { Fold } from '#lib/fold.svelte.js';
+	import { project } from '#lib/project.svelte.js';
 	import Folded from '../Folded.svelte';
 
 	// A queue's items in `seq` order (spec 024 #11): what is done, by whom,

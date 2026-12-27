@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
-import type { Trace } from '$lib/api/client.svelte';
+import type { Trace } from '#lib/api/client.svelte.js';
 import TracePeekMeta from './TracePeekMeta.svelte';
 
 // The parts a panel says about its trace, and the breakpoints they appear at

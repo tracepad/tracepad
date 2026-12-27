@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AnnotationItem } from '$lib/api/client.svelte';
+import type { AnnotationItem } from '#lib/api/client.svelte.js';
 import QueueItemTable from './QueueItemTable.svelte';
 import { boxWidth } from '../../../tests/box';
 
@@ -9,7 +9,7 @@ import { boxWidth } from '../../../tests/box';
 // target — the reason on a line of its own, because it is the part worth
 // reading and the end of a line is the part that gets cut.
 
-vi.mock('$lib/project.svelte', () => ({ project: { editor: true } }));
+vi.mock('#lib/project.svelte.js', () => ({ project: { editor: true } }));
 
 let narrow = false;
 beforeEach(() => {

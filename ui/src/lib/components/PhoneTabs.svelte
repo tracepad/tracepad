@@ -7,11 +7,11 @@
 	import { fade, fly } from 'svelte/transition';
 	import { untrack } from 'svelte';
 	import { page } from '$app/state';
-	import { api } from '$lib/api/client.svelte';
-	import { STILL } from '$lib/phone';
-	import { href } from '$lib/project.svelte';
-	import { active, ITEMS, MORE, TABS, type Item } from '$lib/sections';
-	import { swipeDown } from '$lib/swipe';
+	import { api } from '#lib/api/client.svelte.js';
+	import { STILL } from '#lib/phone.js';
+	import { href } from '#lib/project.svelte.js';
+	import { active, ITEMS, MORE, TABS, type Item } from '#lib/sections.js';
+	import { swipeDown } from '#lib/swipe.js';
 	import NavList from './NavList.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 

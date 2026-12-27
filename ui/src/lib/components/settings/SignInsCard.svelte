@@ -1,8 +1,8 @@
 <script lang="ts">
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
-	import { said } from '$lib/accounts';
-	import { api, type AccountSession } from '$lib/api/client.svelte';
-	import { timestamp } from '$lib/format';
+	import { said } from '#lib/accounts.js';
+	import { api, type AccountSession } from '#lib/api/client.svelte.js';
+	import { timestamp } from '#lib/format.js';
 	import Button from '../Button.svelte';
 	import Card from './Card.svelte';
 

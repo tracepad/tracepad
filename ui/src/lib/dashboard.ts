@@ -1,4 +1,4 @@
-import type { Account } from '$lib/api/client.svelte';
+import type { Account } from '#lib/api/client.svelte.js';
 
 // The dashboard's blocks and how an account arranges them (spec 034 #8, #9).
 // Pure: the arrangement is read out of an opaque preferences object and

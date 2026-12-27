@@ -1,5 +1,5 @@
-import { api } from '$lib/api/client.svelte';
-import { auth } from '$lib/auth.svelte';
+import { api } from '#lib/api/client.svelte.js';
+import { auth } from '#lib/auth.svelte.js';
 
 // What the shell learns before it renders anything (spec 028, Application
 // contract): whether this server has an owner yet, and who is signed in. Two

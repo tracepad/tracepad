@@ -12,11 +12,11 @@ const createProject = vi.fn();
 const refresh = vi.fn();
 
 vi.mock('$app/state', () => ({ page: { url: new URL('http://tracepad.test/p/x/settings/server') } }));
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: { createProject: (...args: unknown[]) => createProject(...args) }
 }));
-vi.mock('$lib/session', () => ({ refresh: () => refresh() }));
+vi.mock('#lib/session.js', () => ({ refresh: () => refresh() }));
 
 const MADE = {
 	id: 'c'.repeat(32),

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Run } from '$lib/api/client.svelte';
-	import { age } from '$lib/evals';
+	import type { Run } from '#lib/api/client.svelte.js';
+	import { age } from '#lib/evals.js';
 
 	// A run's status as the harness said it (spec 014 #8), and beside
 	// `running` how long it has been open — the store never guesses completion,

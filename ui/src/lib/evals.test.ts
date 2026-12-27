@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ComparedItem } from '$lib/api/client.svelte';
+import type { ComparedItem } from '#lib/api/client.svelte.js';
 import {
 	age,
 	changedOnly,

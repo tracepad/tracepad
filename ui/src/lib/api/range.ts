@@ -1,3 +1,5 @@
+import type { ReadonlyURLSearchParams } from '$app/state';
+
 // The time window every screen filters by, and the bucket the statistics are
 // grouped into. One module, because the API speaks one half-open RFC 3339
 // range everywhere (spec 007 #7) and a second interpretation of "last 24
@@ -37,7 +39,7 @@ export function presetRange(key: PresetKey, now: Date): Range {
 }
 
 /** Reads the window out of a URL, ignoring anything that is not a timestamp. */
-export function readRange(params: URLSearchParams): Range {
+export function readRange(params: ReadonlyURLSearchParams): Range {
 	const range: Range = {};
 	for (const bound of ['from', 'to'] as const) {
 		const value = params.get(bound)?.trim();
@@ -82,7 +84,7 @@ export function defaultBucket(range: Range, now: Date): Bucket {
 }
 
 /** The chosen bucket, or the automatic one when the URL names nothing valid. */
-export function readBucket(params: URLSearchParams, range: Range, now: Date): Bucket {
+export function readBucket(params: ReadonlyURLSearchParams, range: Range, now: Date): Bucket {
 	const asked = params.get('group_by');
 	return BUCKETS.includes(asked as Bucket) ? (asked as Bucket) : defaultBucket(range, now);
 }
@@ -111,7 +113,7 @@ export function minutesFit(range: Range, now: Date): boolean {
 }
 
 /** The dashboard's size: the URL's when the window takes it, else the automatic one. */
-export function readTimeline(params: URLSearchParams, range: Range, now: Date): Timeline {
+export function readTimeline(params: ReadonlyURLSearchParams, range: Range, now: Date): Timeline {
 	const asked = params.get('group_by');
 	if (asked === 'minute') return minutesFit(range, now) ? 'minute' : automatic(range, now);
 	return BUCKETS.includes(asked as Bucket) ? (asked as Bucket) : automatic(range, now);

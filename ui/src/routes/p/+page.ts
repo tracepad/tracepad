@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { bareTarget } from '$lib/project.svelte';
+import { bareTarget } from '#lib/project.svelte.js';
 import type { PageLoad } from './$types';
 
 // `/p` with no project is where an account that reaches none is sent

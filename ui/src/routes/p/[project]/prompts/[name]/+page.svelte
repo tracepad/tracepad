@@ -7,17 +7,17 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ApiError, api, type Prompt, type PromptVersionRow } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PaginationBar from '$lib/components/PaginationBar.svelte';
-	import DeletePromptDialog from '$lib/components/prompts/DeletePromptDialog.svelte';
-	import DiffView from '$lib/components/prompts/DiffView.svelte';
-	import LabelChip from '$lib/components/prompts/LabelChip.svelte';
-	import VersionView from '$lib/components/prompts/VersionView.svelte';
-	import { timestamp } from '$lib/format';
-	import { asPage, Listing, UrlSpot } from '$lib/listing.svelte';
-	import { href, project } from '$lib/project.svelte';
+	import { ApiError, api, type Prompt, type PromptVersionRow } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PaginationBar from '#lib/components/PaginationBar.svelte';
+	import DeletePromptDialog from '#lib/components/prompts/DeletePromptDialog.svelte';
+	import DiffView from '#lib/components/prompts/DiffView.svelte';
+	import LabelChip from '#lib/components/prompts/LabelChip.svelte';
+	import VersionView from '#lib/components/prompts/VersionView.svelte';
+	import { timestamp } from '#lib/format.js';
+	import { asPage, Listing, UrlSpot } from '#lib/listing.svelte.js';
+	import { href, project } from '#lib/project.svelte.js';
 	import {
 		defaultDiff,
 		diffCeiling,
@@ -27,7 +27,7 @@
 		orderLabels,
 		promptSearch,
 		readDiff
-	} from '$lib/prompts';
+	} from '#lib/prompts.js';
 
 	// One prompt (spec 021 #2): the versions down the left as the shared
 	// listing, and the version the URL names on the right — the two are one

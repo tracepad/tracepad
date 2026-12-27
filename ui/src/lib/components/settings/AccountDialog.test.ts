@@ -15,7 +15,7 @@ const putMembership = vi.fn(async () => ({ membership: {} }));
 const deleteMembership = vi.fn(async () => undefined);
 const createAccount = vi.fn(async () => ({ account: {}, invite_url: '', invite_expires_at: '' }));
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: {
 		patchAccount: (...args: unknown[]) => patchAccount(...(args as [])),

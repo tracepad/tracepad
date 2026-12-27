@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { under } from '$lib/project.svelte';
+import { under } from '#lib/project.svelte.js';
 import type { PageLoad } from './$types';
 
 // `/stats` is the dashboard's old address (spec 034 #1): every link and

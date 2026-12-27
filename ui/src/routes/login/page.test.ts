@@ -25,11 +25,11 @@ vi.mock('$app/state', () => ({
 		}
 	}
 }));
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError,
 	api: { login: (...args: unknown[]) => login(...args) }
 }));
-vi.mock('$lib/session', () => ({ begin: () => begin() }));
+vi.mock('#lib/session.js', () => ({ begin: () => begin() }));
 
 async function signIn(email = 'her@example.com', password = 'a-long-password') {
 	const person = userEvent.setup();
@@ -55,7 +55,7 @@ describe('signing in', () => {
 
 		await waitFor(() => expect(login).toHaveBeenCalledWith('her@example.com', 'a-long-password'));
 		expect(begin).toHaveBeenCalled();
-		expect(goto).toHaveBeenCalledWith('/traces?status=error', { replaceState: true });
+		expect(goto).toHaveBeenCalledWith('/traces?status=error', { replace: true });
 	});
 
 	it('cannot be submitted empty', () => {

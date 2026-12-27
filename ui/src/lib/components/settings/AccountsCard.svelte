@@ -1,7 +1,7 @@
 <script lang="ts">
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import UserPlus from '@lucide/svelte/icons/user-plus';
-	import { reaches, said, standing } from '$lib/accounts';
+	import { reaches, said, standing } from '#lib/accounts.js';
 	import {
 		api,
 		type AccountDeletion,
@@ -9,9 +9,9 @@
 		type DryRun,
 		type Invitation,
 		type Project
-	} from '$lib/api/client.svelte';
-	import { timeOrNever } from '$lib/format';
-	import { Fold } from '$lib/fold.svelte';
+	} from '#lib/api/client.svelte.js';
+	import { timeOrNever } from '#lib/format.js';
+	import { Fold } from '#lib/fold.svelte.js';
 	import Button from '../Button.svelte';
 	import ConfirmCard from '../ConfirmCard.svelte';
 	import AccountDialog from './AccountDialog.svelte';

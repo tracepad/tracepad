@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, type Score, type ScoreConfig } from '$lib/api/client.svelte';
+import { ApiError, type Score, type ScoreConfig } from '#lib/api/client.svelte.js';
 import ScoreDialog from './ScoreDialog.svelte';
 
 // The dialog's one rule (spec 022 #4): the control is the one the picked
@@ -11,7 +11,7 @@ import ScoreDialog from './ScoreDialog.svelte';
 
 const createScore = vi.fn(async () => ({ ids: ['a'.repeat(32)] }));
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	// The status first, as the real one takes it: the dialog shows the
 	// server's own sentence, so the sentence has to survive the stand-in.
 	ApiError: class extends Error {

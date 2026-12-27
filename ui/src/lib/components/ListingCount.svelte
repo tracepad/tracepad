@@ -1,7 +1,7 @@
 <script lang="ts" generics="Row">
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
-	import { count } from '$lib/format';
-	import type { Listing } from '$lib/listing.svelte';
+	import { count } from '#lib/format.js';
+	import type { Listing } from '#lib/listing.svelte.js';
 
 	// The number a listing's header carries (spec 026 #2), written out six
 	// times: the spinner while the page is in flight, the capped total once it

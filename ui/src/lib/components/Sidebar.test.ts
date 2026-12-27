@@ -22,8 +22,8 @@ vi.mock('$app/state', () => ({
 		}
 	}
 }));
-vi.mock('$lib/api/client.svelte', () => ({ api: { version: '0.0.0-test', listProjects: vi.fn() } }));
-vi.mock('$lib/auth.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({ api: { version: '0.0.0-test', listProjects: vi.fn() } }));
+vi.mock('#lib/auth.svelte.js', () => ({
 	auth: {
 		displayName: 'ada@example.com',
 		account: { email: 'ada@example.com' },
@@ -32,7 +32,7 @@ vi.mock('$lib/auth.svelte', () => ({
 	},
 	LOGIN_ROUTE: '/login'
 }));
-vi.mock('$lib/session', () => ({ end: vi.fn() }));
+vi.mock('#lib/session.js', () => ({ end: vi.fn() }));
 
 describe('the Evals section', () => {
 	it('renders the group with its five children as links and the label as text', () => {

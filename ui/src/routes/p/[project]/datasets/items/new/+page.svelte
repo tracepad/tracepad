@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import EditorOnly from '$lib/components/EditorOnly.svelte';
-	import ItemEditor from '$lib/components/evals/ItemEditor.svelte';
+	import EditorOnly from '#lib/components/EditorOnly.svelte';
+	import ItemEditor from '#lib/components/evals/ItemEditor.svelte';
 
 	// A new case (spec 016 #5, #21). The dataset is in the query rather than in
 	// the path because this page is where it is chosen: *Add to dataset* (#8)
@@ -16,14 +16,13 @@
 
 	/** Choosing a dataset replaces the entry: it is the same unfinished case. */
 	function pick(name: string) {
-		const search = new URLSearchParams(page.url.searchParams);
+		const search = new URLSearchParams(page.url.search);
 		if (name) search.set('dataset', name);
 		else search.delete('dataset');
 		const query = search.toString();
 		goto(`${page.url.pathname}${query ? `?${query}` : ''}`, {
-			replaceState: true,
-			keepFocus: true,
-			noScroll: true
+			replace: true,
+			reset: false
 		});
 	}
 </script>

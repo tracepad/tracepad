@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/svelte';
 import { createRawSnippet, flushSync } from 'svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { auth } from '$lib/auth.svelte';
-import { switcher } from '$lib/project.svelte';
+import { auth } from '#lib/auth.svelte.js';
+import { switcher } from '#lib/project.svelte.js';
 import Layout from './+layout.svelte';
 
 // The not-there screen (spec 029 #4) is decided when the URL names a project,

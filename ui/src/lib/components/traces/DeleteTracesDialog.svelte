@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
-	import { api, type DryRun } from '$lib/api/client.svelte';
-	import type { TraceFilters } from '$lib/api/traces';
-	import { count, timestamp } from '$lib/format';
+	import { api, type DryRun } from '#lib/api/client.svelte.js';
+	import type { TraceFilters } from '#lib/api/traces.js';
+	import { count, timestamp } from '#lib/format.js';
 	import Button from '../Button.svelte';
 	import ConfirmCard from '../ConfirmCard.svelte';
 	import { chips } from '../FilterBar.svelte';

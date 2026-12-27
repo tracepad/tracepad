@@ -3,8 +3,8 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { Dialog } from 'bits-ui';
 	import { untrack } from 'svelte';
-	import { ApiError, api, type Score, type ScoreConfig } from '$lib/api/client.svelte';
-	import { DATA_TYPES, typeLabel, type DataType } from '$lib/api/score-configs';
+	import { ApiError, api, type Score, type ScoreConfig } from '#lib/api/client.svelte.js';
+	import { DATA_TYPES, typeLabel, type DataType } from '#lib/api/score-configs.js';
 	import {
 		OTHER,
 		configOf,
@@ -17,7 +17,7 @@
 		typeOf,
 		type ScoreForm,
 		type ScoreTarget
-	} from '$lib/scores';
+	} from '#lib/scores.js';
 	import Button from '../Button.svelte';
 	import ScoreControl from './ScoreControl.svelte';
 

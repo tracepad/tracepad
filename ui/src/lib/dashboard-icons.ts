@@ -6,8 +6,8 @@ import TextInitial from '@lucide/svelte/icons/text-initial';
 import Timer from '@lucide/svelte/icons/timer';
 import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 import type { Component } from 'svelte';
-import type { BlockId } from '$lib/dashboard';
-import { ICONS } from '$lib/sections';
+import type { BlockId } from '#lib/dashboard.js';
+import { ICONS } from '#lib/sections.js';
 
 /**
  * The one icon of each idea on the dashboard (spec 034 #16): a tile, a chart

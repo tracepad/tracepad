@@ -13,20 +13,20 @@ const session = { displayName: 'Ada Lovelace', account: { email: 'ada@example.co
 const current = { role: 'viewer' as string | null };
 
 vi.mock('$app/navigation', () => ({ goto: (...args: unknown[]) => goto(...args) }));
-vi.mock('$lib/auth.svelte', () => ({
+vi.mock('#lib/auth.svelte.js', () => ({
 	get auth() {
 		return session;
 	},
 	LOGIN_ROUTE: '/login'
 }));
-vi.mock('$lib/project.svelte', () => ({
+vi.mock('#lib/project.svelte.js', () => ({
 	project: {
 		get role() {
 			return current.role;
 		}
 	}
 }));
-vi.mock('$lib/session', () => ({ end: () => end() }));
+vi.mock('#lib/session.js', () => ({ end: () => end() }));
 
 beforeEach(() => {
 	goto.mockClear();
@@ -96,6 +96,6 @@ describe('the menu', () => {
 		await person.click(item);
 
 		await waitFor(() => expect(end).toHaveBeenCalled());
-		expect(goto).toHaveBeenCalledWith('/login', { replaceState: true });
+		expect(goto).toHaveBeenCalledWith('/login', { replace: true });
 	});
 });

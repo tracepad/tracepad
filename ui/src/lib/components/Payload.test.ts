@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import type { Truncation } from '$lib/api/client.svelte';
+import type { Truncation } from '#lib/api/client.svelte.js';
 import Payload, { isTruncated } from './Payload.svelte';
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	api: { media: async () => new Blob(['bytes'], { type: 'image/png' }) }
 }));
 

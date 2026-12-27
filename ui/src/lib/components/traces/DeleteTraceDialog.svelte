@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
-	import { api, type DryRun } from '$lib/api/client.svelte';
-	import { count } from '$lib/format';
+	import { api, type DryRun } from '#lib/api/client.svelte.js';
+	import { count } from '#lib/format.js';
 	import ConfirmCard from '../ConfirmCard.svelte';
 
 	// *Delete…* on the trace header (spec 035 #8): the reader's gesture at the

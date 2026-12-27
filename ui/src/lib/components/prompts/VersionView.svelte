@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { type Prompt } from '$lib/api/client.svelte';
-	import { timestamp } from '$lib/format';
-	import { href } from '$lib/project.svelte';
-	import { messagesOf } from '$lib/prompts';
+	import { type Prompt } from '#lib/api/client.svelte.js';
+	import { timestamp } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
+	import { messagesOf } from '#lib/prompts.js';
 	import JsonView from '../json/JsonView.svelte';
 	import LabelControl from './LabelControl.svelte';
 

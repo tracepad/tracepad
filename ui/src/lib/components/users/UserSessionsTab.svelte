@@ -2,10 +2,10 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api, type SessionRow } from '$lib/api/client.svelte';
-	import { asPage, Listing, UrlSpot, Walk } from '$lib/listing.svelte';
-	import { peekSearch, readPeek } from '$lib/peek';
-	import { href } from '$lib/project.svelte';
+	import { api, type SessionRow } from '#lib/api/client.svelte.js';
+	import { asPage, Listing, UrlSpot, Walk } from '#lib/listing.svelte.js';
+	import { peekSearch, readPeek } from '#lib/peek.js';
+	import { href } from '#lib/project.svelte.js';
 	import CopyButton from '../CopyButton.svelte';
 	import PaginationBar from '../PaginationBar.svelte';
 	import PeekPanel from '../PeekPanel.svelte';
@@ -45,9 +45,8 @@
 	function peek(sessionID: string | null) {
 		const search = peekSearch(page.url.searchParams, { peek: sessionID });
 		goto(`${page.url.pathname}${search}`, {
-			replaceState: sessionID === null || peekID !== null,
-			keepFocus: true,
-			noScroll: true
+			replace: sessionID === null || peekID !== null,
+			reset: false
 		});
 	}
 </script>

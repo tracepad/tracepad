@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { under } from '$lib/project.svelte';
+import { under } from '#lib/project.svelte.js';
 import type { PageLoad } from './$types';
 
 // `/p/{id}/settings` is the three tabs, and the first of them is the project

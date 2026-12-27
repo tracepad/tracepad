@@ -7,10 +7,10 @@
 		type ComparedItem,
 		type RunComparison,
 		type Trace
-	} from '$lib/api/client.svelte';
-	import { deltaText, scoreText } from '$lib/evals';
-	import { ABSENT } from '$lib/format';
-	import { href } from '$lib/project.svelte';
+	} from '#lib/api/client.svelte.js';
+	import { deltaText, scoreText } from '#lib/evals.js';
+	import { ABSENT } from '#lib/format.js';
+	import { href } from '#lib/project.svelte.js';
 	import Payload, { isTruncated } from '../Payload.svelte';
 	import VerdictChip from './VerdictChip.svelte';
 

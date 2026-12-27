@@ -6,15 +6,15 @@
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ApiError, api, type Dataset } from '$lib/api/client.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import DeleteDatasetDialog from '$lib/components/evals/DeleteDatasetDialog.svelte';
-	import ItemsTab from '$lib/components/evals/ItemsTab.svelte';
-	import RunsTab from '$lib/components/evals/RunsTab.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { count } from '$lib/format';
-	import { freshSearch } from '$lib/page';
-	import { href, project } from '$lib/project.svelte';
+	import { ApiError, api, type Dataset } from '#lib/api/client.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import DeleteDatasetDialog from '#lib/components/evals/DeleteDatasetDialog.svelte';
+	import ItemsTab from '#lib/components/evals/ItemsTab.svelte';
+	import RunsTab from '#lib/components/evals/RunsTab.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import { count } from '#lib/format.js';
+	import { freshSearch } from '#lib/page.js';
+	import { href, project } from '#lib/project.svelte.js';
 
 	// One dataset (spec 016 #4): its envelope in the header, a version
 	// selector that rewrites the items tab to `?version=`, and two tabs in the
@@ -71,7 +71,7 @@
 				`/datasets/${encodeURIComponent(name)}`,
 				freshSearch(search ? `?${search}` : '', page.url.searchParams)
 			),
-			{ keepFocus: true }
+			{ reset: false }
 		);
 	}
 

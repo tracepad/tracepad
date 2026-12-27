@@ -7,7 +7,7 @@
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import { goto } from '$app/navigation';
-	import { ApiError, api } from '$lib/api/client.svelte';
+	import { ApiError, api } from '#lib/api/client.svelte.js';
 	import {
 		CUSTOM_ROLE,
 		ROLES,
@@ -19,8 +19,8 @@
 		versionBody,
 		type Draft,
 		type PromptType
-	} from '$lib/prompts';
-	import { href } from '$lib/project.svelte';
+	} from '#lib/prompts.js';
+	import { href } from '#lib/project.svelte.js';
 	import Button from '../Button.svelte';
 	import JsonEditor from '../json/JsonEditor.svelte';
 	import LabelChip from './LabelChip.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { href } from '$lib/project.svelte';
+	import { href } from '#lib/project.svelte.js';
 </script>
 
 <div class="flex flex-1 items-center justify-center p-8">

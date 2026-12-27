@@ -2,11 +2,11 @@
 	import Inbox from '@lucide/svelte/icons/inbox';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { api, type Dataset, type DatasetItem } from '$lib/api/client.svelte';
-	import { short } from '$lib/evals';
-	import { asPage, Listing, UrlSpot, Walk } from '$lib/listing.svelte';
-	import { peekSearch, readPeek } from '$lib/peek';
-	import { href } from '$lib/project.svelte';
+	import { api, type Dataset, type DatasetItem } from '#lib/api/client.svelte.js';
+	import { short } from '#lib/evals.js';
+	import { asPage, Listing, UrlSpot, Walk } from '#lib/listing.svelte.js';
+	import { peekSearch, readPeek } from '#lib/peek.js';
+	import { href } from '#lib/project.svelte.js';
 	import CopyButton from '../CopyButton.svelte';
 	import ListingShell from '../ListingShell.svelte';
 	import PeekPanel from '../PeekPanel.svelte';
@@ -56,9 +56,8 @@
 	function peek(id: string | null) {
 		const search = peekSearch(page.url.searchParams, { peek: id });
 		goto(`${page.url.pathname}${search}`, {
-			replaceState: id === null || peekID !== null,
-			keepFocus: true,
-			noScroll: true
+			replace: id === null || peekID !== null,
+			reset: false
 		});
 	}
 

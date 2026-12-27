@@ -11,7 +11,7 @@ import LabelControl from './LabelControl.svelte';
 const putPromptLabel = vi.fn(async () => ({ label: 'production', version: 7 }));
 const deletePromptLabel = vi.fn(async () => ({ label: 'production', version: 7 }));
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: {
 		putPromptLabel: (...args: unknown[]) => putPromptLabel(...(args as [])),
@@ -21,7 +21,7 @@ vi.mock('$lib/api/client.svelte', () => ({
 
 /** The role in the project on screen, which is what gates every write (#15). */
 const here = { editor: true };
-vi.mock('$lib/project.svelte', () => ({
+vi.mock('#lib/project.svelte.js', () => ({
 	project: {
 		get editor() {
 			return here.editor;

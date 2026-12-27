@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError, type DryRun } from '$lib/api/client.svelte';
+import { ApiError, type DryRun } from '#lib/api/client.svelte.js';
 import ConfirmCard from './ConfirmCard.svelte';
 
 /**

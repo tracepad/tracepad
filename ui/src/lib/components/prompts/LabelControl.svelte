@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
-	import { ApiError, api } from '$lib/api/client.svelte';
-	import { orderLabels } from '$lib/prompts';
-	import { project } from '$lib/project.svelte';
+	import { ApiError, api } from '#lib/api/client.svelte.js';
+	import { orderLabels } from '#lib/prompts.js';
+	import { project } from '#lib/project.svelte.js';
 	import Button from '../Button.svelte';
 	import ConfirmDialog from '../ConfirmDialog.svelte';
 	import LabelChip from './LabelChip.svelte';

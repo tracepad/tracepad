@@ -2,11 +2,11 @@
 	import '../app.css';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { page } from '$app/state';
-	import { OUTSIDE_THE_SHELL } from '$lib/auth.svelte';
-	import PhoneBar from '$lib/components/PhoneBar.svelte';
-	import PhoneTabs from '$lib/components/PhoneTabs.svelte';
-	import Sidebar from '$lib/components/Sidebar.svelte';
-	import { PHONE } from '$lib/phone';
+	import { OUTSIDE_THE_SHELL } from '#lib/auth.svelte.js';
+	import PhoneBar from '#lib/components/PhoneBar.svelte';
+	import PhoneTabs from '#lib/components/PhoneTabs.svelte';
+	import Sidebar from '#lib/components/Sidebar.svelte';
+	import { PHONE } from '#lib/phone.js';
 
 	let { children } = $props();
 

@@ -18,7 +18,7 @@ const { listQueues, queueFromTraces, addQueueItems } = vi.hoisted(() => ({
 	addQueueItems: vi.fn(async () => ({ ids: ['a'], added: 1, existing: 0 }))
 }));
 
-vi.mock('$lib/api/client.svelte', () => ({
+vi.mock('#lib/api/client.svelte.js', () => ({
 	ApiError: class extends Error {},
 	api: { listQueues, queueFromTraces, addQueueItems }
 }));

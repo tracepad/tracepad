@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { FILTER_BOX_FROM } from '$lib/api/facets';
+import { FILTER_BOX_FROM } from '#lib/api/facets.js';
 import FacetField from './FacetField.svelte';
 
 // The four states a facet list has to hold (spec 027 #6): the values with
