@@ -22,6 +22,7 @@ their own headings.
 
 ### Changed
 
+- The [agent guide](AGENTS.md) now keeps the development process up front and links to a separate [component map and command reference](AGENT-REFERENCE.md).
 - Node package: `@opentelemetry/exporter-trace-otlp-proto` moves to `^0.223.3`
   (from `^0.222.0`).
 

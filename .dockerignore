@@ -10,6 +10,7 @@
 # of anything that caches or exports those (spec 020 #31).
 .claude/
 AGENTS.md
+AGENT-REFERENCE.md
 bin/
 dist/
 
