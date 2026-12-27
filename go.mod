@@ -4,10 +4,10 @@ go 1.27.3
 
 require (
 	github.com/google/jsonschema-go v0.4.4
-	github.com/klauspost/compress v1.20.5
+	github.com/klauspost/compress v1.21.0
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	go.opentelemetry.io/proto/otlp v1.12.0
-	golang.org/x/crypto v0.61.0
+	golang.org/x/crypto v0.62.0
 	golang.org/x/sys v0.51.0
 	google.golang.org/protobuf v1.36.12
 	modernc.org/sqlite v1.64.0

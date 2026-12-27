@@ -13,7 +13,7 @@ their own headings.
 
 ### Security
 
-- The server now uses `klauspost/compress` 1.20.5. Its zstd decoder
+- The server now uses `klauspost/compress` 1.21.0. Its zstd decoder
   handles malformed two-block frames without panicking when reading
   stored payloads ([GHSA-fpmh-frq8-7rj8](https://github.com/advisories/GHSA-fpmh-frq8-7rj8)).
 - The UI and Node SDK development environments now use Vite 8.4.4,
